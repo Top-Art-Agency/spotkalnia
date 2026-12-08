@@ -506,9 +506,9 @@ const PROV={
  atrakcje:[['r1','[Agencja animacji A]','Team building, gry miejskie'],['r2','[Agencja B]','Warsztaty kulinarne, quizy']],
  dekoracje:[['d1','[Pracownia dekoracji A]','Branding sali, scenografia'],['d2','[Kwiaciarnia B]','Florystyka eventowa']]
 };
-const ORDER=['type','basics','space','services','budget','sent','venues','compare','plan','panel'];
-const NAV=[['Ankieta',[['type','Rodzaj wydarzenia'],['basics','Kto, kiedy, gdzie'],['space','Przestrzeń'],['services','Usługi'],['budget','Budżet i wysyłka']]],['Wybór',[['venues','Dopasowane obiekty'],['compare','Porównanie ofert']]],['Realizacja',[['plan','Gotowy plan'],['panel','Panel wydarzenia']]]];
-const SCREENS=[['home','Strona startowa'],['type','Rodzaj wydarzenia'],['basics','Kto, kiedy, gdzie'],['space','Przestrzeń'],['services','Usługi'],['budget','Budżet i wysyłka'],['sent','Zapytanie wysłane'],['venues','Dopasowane obiekty'],['compare','Porównanie ofert'],['plan','Gotowy plan'],['panel','Panel wydarzenia']];
+const ORDER=['basics','type','space','services','venues','compare','budget','sent','plan','panel'];
+const NAV=[['Ankieta',[['basics','Kto, kiedy, gdzie'],['type','Rodzaj wydarzenia'],['space','Przestrzeń'],['services','Usługi']]],['Wybór i zapytanie',[['venues','Dopasowane obiekty'],['compare','Porównanie ofert'],['budget','Budżet i wysyłka']]],['Realizacja',[['plan','Gotowy plan'],['panel','Panel wydarzenia']]]];
+const SCREENS=[['home','Strona startowa'],['basics','Kto, kiedy, gdzie'],['type','Rodzaj wydarzenia'],['space','Przestrzeń'],['services','Usługi'],['venues','Dopasowane obiekty'],['compare','Porównanie ofert'],['budget','Budżet i wysyłka'],['sent','Zapytanie wysłane'],['plan','Gotowy plan'],['panel','Panel wydarzenia']];
 
 function fresh(){return{screen:'home',notes:true,type:null,people:'80',days:'2 dni',date:'',flex:'± 1 tydzień',city:'',dist:'do 50 km',layout:'Teatralny',breakout:'3 sale',vtype:'Bez znaczenia',
  reqs:{dzienne:true,bariery:true,parking:false,teren:false},
@@ -579,8 +579,8 @@ function ticket(opts={}){
  const m=matches();const n=m.length;
  const rows=[['Uczestnicy',`${num()} os.`],['Czas',S.days],['Termin',fmtDate(S.date)],['Miejsce',S.city||'[MIASTO]'],['Sala',S.layout+(needRooms()?` + ${needRooms()} ${pl(needRooms(),'sala','sale','sal')} do pracy w grupach`:'')],['Usługi',chosenSvc().map(k=>SVCNAME[k]).join(', ')||'brak']];
  if(S.budget)rows.push(['Budżet',`${S.budget} zł / os.`]);
- if(!opts.demo&&ORDER.indexOf(S.screen)>=ORDER.indexOf('sent')&&ORDER.indexOf(S.screen)<ORDER.indexOf('plan'))rows.push(['Oferty do',dueShort()]);
- if(!opts.demo){const vv=S.chosen&&ORDER.indexOf(S.screen)>=ORDER.indexOf('plan')?VENUES.find(x=>x.id===S.chosen):null;if(vv)rows.push(['Koszt',zl(cost(vv).total)]);else if(m.length){const T=m.map(x=>cost(x.v).pp);rows.push(['Szacunek',`${Math.min(...T).toLocaleString('pl-PL')}–${zl(Math.max(...T))} / os.`])}}
+ if(!opts.demo&&ORDER.indexOf(S.screen)>=ORDER.indexOf('sent')&&ORDER.indexOf(S.screen)<ORDER.indexOf('plan'))rows.push(['Potwierdzenie do',dueShort()]);
+ if(!opts.demo){const vv=S.chosen&&ORDER.indexOf(S.screen)>=ORDER.indexOf('budget')?VENUES.find(x=>x.id===S.chosen):null;if(vv)rows.push(['Koszt',zl(cost(vv).total)]);else if(m.length){const T=m.map(x=>cost(x.v).pp);rows.push(['Szacunek',`${Math.min(...T).toLocaleString('pl-PL')}–${zl(Math.max(...T))} / os.`])}}
  const prev=S._prevT;const now={};
  const body=rows.map((r,i)=>{now[r[0]]=r[1];const fr=!opts.demo&&prev[r[0]]!==undefined&&prev[r[0]]!==r[1];return `<div class="trow ${fr?'fresh':''}" ${opts.demo?`style="animation-delay:${.5+i*.12}s"`:''}><span>${r[0]}</span><strong>${esc(r[1])}</strong></div>`}).join('');
  if(!opts.demo)S._prevT=now;
@@ -592,7 +592,7 @@ function ticket(opts={}){
  <div class="t-head"><div class="k">Karta wydarzenia</div><h3>${esc(S.type||'Nowe wydarzenie')}</h3><div class="w">${esc(fmtDate(S.date))}, ${esc(S.city||'[MIASTO]')}</div></div>
  <div class="perf"><i></i></div>
  <div class="t-body">${body}</div>
- ${!opts.demo&&ORDER.indexOf(S.screen)<ORDER.indexOf('sent')?suggBlock():''}
+ ${!opts.demo&&ORDER.indexOf(S.screen)<ORDER.indexOf('venues')?suggBlock():''}
  <div class="perf"><i></i></div>
  <div class="t-foot"><div><div class="n ${bump?'bump':''}">${n}</div><div class="l">${pl(n,'obiekt pasuje','obiekty pasują','obiektów pasuje')}<br>do tych wymagań</div></div><div class="thumbs">${m.slice(0,3).map(x=>ph(P[x.v.ill],120)).join('')}</div></div>
  ${stamp}</div>`;
@@ -609,12 +609,12 @@ function exampleTicket(k,o={}){const t=TEMPLATES[k];
 function home(){
  return `<div class="home">
  <nav class="nav"><button class="logo" data-act="go" data-v="home"><span class="mark">${I.mark}</span>${APP}</button>
- <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${CLIENT?`<span class="client">Wersja dla: ${CLIENT}</span>`:''}<label for="jump" class="sr">Przejdź do ekranu</label><select id="jump" class="hsel" data-jump>${SCREENS.map(s=>`<option value="${s[0]}" ${s[0]===S.screen?'selected':''}>${s[1]}</option>`).join('')}</select><button class="ptog dark ${S.notes?'on':''}" data-act="notes" aria-pressed="${S.notes}"><b></b>Opisy dla prezentacji</button><button class="btn ghost sm" data-act="scroll" data-v="partnerzy">Dla partnerów</button><button class="btn pop sm" data-act="go" data-v="type">Zaplanuj wydarzenie</button></div></nav>
+ <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${CLIENT?`<span class="client">Wersja dla: ${CLIENT}</span>`:''}<label for="jump" class="sr">Przejdź do ekranu</label><select id="jump" class="hsel" data-jump>${SCREENS.map(s=>`<option value="${s[0]}" ${s[0]===S.screen?'selected':''}>${s[1]}</option>`).join('')}</select><button class="ptog dark ${S.notes?'on':''}" data-act="notes" aria-pressed="${S.notes}"><b></b>Opisy dla prezentacji</button><button class="btn ghost sm" data-act="scroll" data-v="partnerzy">Dla partnerów</button><button class="btn pop sm" data-act="go" data-v="basics">Zaplanuj wydarzenie</button></div></nav>
  <section class="hx">
   <div>
    <h1>Cyfrowy asystent menedżera, <span>który zamienia potrzeby zespołu w gotowy plan wydarzenia firmowego.</span></h1>
    <p class="lead2">Odpowiadasz na kilka pytań, a karta wydarzenia wypełnia się sama. ${APP} dobiera obiekty, porównuje oferty i składa harmonogram z kosztorysem.</p>
-   <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn pop" data-act="go" data-v="type">Zaplanuj wydarzenie</button></div>
+   <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn pop" data-act="go" data-v="basics">Zaplanuj wydarzenie</button></div>
    <div class="starters"><p>Albo zacznij od gotowej karty</p><div>${EX.map(([k,img],i)=>`<button class="stc ${i===exK?'on':''}" data-act="tpl" data-v="${k}">${ph(P[img],120)}<span>${TEMPLATES[k].label}<small>${TEMPLATES[k].sub}</small></span></button>`).join('')}</div></div>
   </div>
   ${S.notes?`<div class="hnotes"><div><h4>Co widzi menedżer</h4><ul><li>Hasło i krótki opis narzędzia</li><li>Kartę wydarzenia, która sama przechodzi przez przykłady</li><li>Trzy gotowe karty do szybkiego startu</li><li>Sekcję dla obiektów i usługodawców</li></ul></div><div><h4>Co robi asystent</h4><ul><li>Pokazuje na przykładach, jak z odpowiedzi powstaje plan</li><li>Gotową kartą od razu wypełnia ankietę</li><li>Zbiera zgłoszenia partnerów do sieci obiektów</li></ul></div></div>`:''}
@@ -661,7 +661,7 @@ function home(){
     ['Ile czeka się na oferty?','Zwykle jeden dzień roboczy. Godzinę widzisz na karcie wydarzenia zaraz po wysłaniu zapytania.']
    ].map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div>
   </section>
-  <section class="sec" style="padding-top:0"><div class="closing"><h2>Zaplanuj pierwsze wydarzenie<br>w kilka minut.</h2><button class="btn pop" data-act="go" data-v="type">Zaplanuj wydarzenie</button></div></section>
+  <section class="sec" style="padding-top:0"><div class="closing"><h2>Zaplanuj pierwsze wydarzenie<br>w kilka minut.</h2><button class="btn pop" data-act="go" data-v="basics">Zaplanuj wydarzenie</button></div></section>
  </div></div>`;
 }
 function cycleExample(){
@@ -705,13 +705,13 @@ function detail(k){const q=S.q;let b='';
 
 /* ---------- screens ---------- */
 const V={
-type(){return{k:'Krok 1 z 5',t:'Co organizujesz?',lead:'Wybierz rodzaj wydarzenia albo zacznij od gotowej propozycji. Dopasujemy do niego kolejne pytania.',aside:true,
+type(){return{k:'Krok 2 z 4',t:'Co organizujesz?',lead:'Wybierz rodzaj wydarzenia albo zacznij od gotowej propozycji. Dopasujemy do niego kolejne pytania.',aside:true,
  notes:[['Kafle ze zdjęciami typów wydarzeń','Gotowe propozycje, które same wypełniają ankietę','Kartę wydarzenia, która rośnie z każdą odpowiedzią'],['Ustawia odpowiedzi typowe dla formatu','Dobiera kolejne pytania do rodzaju wydarzenia']],
  body:`<div class="blk"><div class="tiles">${TYPES.map(t=>tileBtn(S.type===t[0],'type',t[0],P[t[2]],t[0],t[1])).join('')}</div></div>
  <div class="blk"><h2>Albo zacznij od gotowej propozycji</h2><div class="tpls">${Object.entries(TEMPLATES).map(([k,t])=>`<button class="tpl" data-act="tpl" data-v="${k}">${ph(P[t.img],200)}<span><strong>${t.label}</strong><small>${t.sub}</small></span></button>`).join('')}</div></div>`,
- back:'home',backL:'Strona startowa',next:'basics',dis:!S.type}},
+ back:'basics',next:'space',dis:!S.type}},
 
-basics(){return{k:'Krok 2 z 5',t:'Kto, kiedy, gdzie?',lead:'Podstawy, od których zależy, które obiekty w ogóle wchodzą w grę.',aside:true,
+basics(){return{k:'Krok 1 z 4',t:'Kto, kiedy, gdzie?',lead:'Podstawy, od których zależy, które obiekty w ogóle wchodzą w grę.',aside:true,
  notes:[['Liczbę osób, termin i jego elastyczność','Miasto i maksymalną odległość','Liczbę pasujących obiektów na karcie'],['Odrzuca obiekty, które nie pomieszczą grupy','Sprawdza dostępność w terminie']],
  body:`<div class="form">
   <div class="fld"><label for="people">Liczba uczestników</label><input id="people" type="number" min="1" data-bind="people" value="${esc(S.people)}"></div>
@@ -720,9 +720,9 @@ basics(){return{k:'Krok 2 z 5',t:'Kto, kiedy, gdzie?',lead:'Podstawy, od któryc
   <div class="fld"><label for="flex">Elastyczność terminu</label>${sel('flex',S.flex,['Tylko ta data','± 3 dni','± 1 tydzień','Dowolny dzień w miesiącu'])}</div>
   <div class="fld"><label for="city">Miasto lub region</label><input id="city" data-bind="city" placeholder="np. Warszawa" value="${esc(S.city)}"></div>
   <div class="fld"><label for="dist">Maksymalna odległość</label>${sel('dist',S.dist,['w mieście','do 25 km','do 50 km','do 100 km','bez ograniczeń'])}</div>
- </div>`,back:'type',next:'space'}},
+ </div>`,back:'home',backL:'Strona startowa',next:'type'}},
 
-space(){return{k:'Krok 3 z 5',t:'Jak ma wyglądać sala?',lead:'Nie musisz znać metrażu. Wybierz układ, a podpowiemy, jakiej sali szukać.',aside:true,
+space(){return{k:'Krok 3 z 4',t:'Jak ma wyglądać sala?',lead:'Nie musisz znać metrażu. Wybierz układ, a podpowiemy, jakiej sali szukać.',aside:true,
  notes:[['Układy sali w formie planów z góry','Sale do pracy w grupach i wymagania'],['Liczy orientacyjną minimalną powierzchnię','Proponuje typy miejsc']],
  body:`<div class="blk"><div class="lays">${LAYOUTS.map(l=>`<button class="lay ${S.layout===l[0]?'on':''}" data-act="layout" data-v="${l[0]}" aria-pressed="${S.layout===l[0]}">${seats(l[0])}<span><strong>${l[0]}</strong><small>${l[1]}</small></span></button>`).join('')}</div>
  ${tip(`Dla ${num()} osób w układzie „${esc(S.layout)}” szukaj sali od ok. <strong>${minArea()} m²</strong>. To wartość orientacyjna.`)}</div>
@@ -730,16 +730,16 @@ space(){return{k:'Krok 3 z 5',t:'Jak ma wyglądać sala?',lead:'Nie musisz znać
   <div class="fld"><label for="breakout">Sale do pracy w grupach</label>${sel('breakout',S.breakout,BREAKOUT.map(b=>b[0]))}</div>
   <div class="fld"><label for="vtype">Typ miejsca</label>${sel('vtype',S.vtype,['Bez znaczenia','Hotel','Centrum konferencyjne','Loft eventowy','Hotel konferencyjny','Restauracja z salą','Dworek'])}</div>
   <div class="fld wide"><div class="chips">${chk('reqs.dzienne',S.reqs.dzienne,'Światło dzienne')}${chk('reqs.bariery',S.reqs.bariery,'Dostęp bez barier')}${chk('reqs.parking',S.reqs.parking,'Parking')}${chk('reqs.teren',S.reqs.teren,'Teren zewnętrzny')}</div></div>
- </div></div>`,back:'basics',next:'services'}},
+ </div></div>`,back:'type',next:'services'}},
 
-services(){return{k:'Krok 4 z 5',t:'Czego potrzebujesz na miejscu?',lead:'Zaznacz usługi i ustaw ilości. Jeśli obiekt czegoś nie ma, dobierzemy usługodawcę z zewnątrz.',aside:true,
+services(){return{k:'Krok 4 z 4',t:'Czego potrzebujesz na miejscu?',lead:'Zaznacz usługi i ustaw ilości. Jeśli obiekt czegoś nie ma, dobierzemy usługodawcę z zewnątrz.',aside:true,
  notes:[['Usługi do włączenia jednym kliknięciem','Ilości: osoby, pokoje, pojazdy, sprzęt'],['Proponuje liczbę autokarów i pokoi','Dla braków w obiekcie szuka usługodawców']],
  body:`<div class="blk"><div class="tiles svc">${SVC.map(s=>tileBtn(S.svc[s[0]],'svc',s[0],P[s[0]],s[1],s[2])).join('')}</div></div>
- ${chosenSvc().length?`<div class="blk"><h2>Ile i jak?</h2>${chosenSvc().map(detail).join('')}</div>`:''}`,back:'space',next:'budget'}},
+ ${chosenSvc().length?`<div class="blk"><h2>Ile i jak?</h2>${chosenSvc().map(detail).join('')}</div>`:''}`,back:'space',next:'venues',nextL:'Pokaż dopasowane obiekty'}},
 
-budget(){const rows=[['Wydarzenie',`${S.type||'Nie wybrano'}, ${S.days}, ${num()} os.`,'type'],['Termin i miejsce',`${fmtDate(S.date)} (${S.flex}), ${S.city||'[MIASTO]'}, ${S.dist}`,'basics'],['Sala',`Układ ${S.layout.toLowerCase()}, sale do pracy w grupach: ${S.breakout.toLowerCase()}`,'space'],['Usługi',chosenSvc().map(k=>SVCNAME[k]+': '+svcDetail(k)).join('\n')||'Brak','services']];
- return{k:'Krok 5 z 5',t:'Budżet i wysyłka',lead:'Sprawdź zapytanie. Wyślemy je do pasujących obiektów, a odpowiedź dostaniesz w ciągu 1 dnia roboczego.',aside:true,
- notes:[['Budżet i priorytet','Całe zapytanie z możliwością poprawek','Opcjonalne konto do śledzenia statusu'],['Sortuje obiekty według priorytetu','Wysyła zapytanie i potwierdzenie mailem']],
+budget(){const rows=[['Obiekt',(()=>{const v=VENUES.find(x=>x.id===S.chosen);return v?`${v.name}, ${v.kind.toLowerCase()}, ${zl(cost(v).total)}`:'Nie wybrano'})(),'compare'],['Wydarzenie',`${S.type||'Nie wybrano'}, ${S.days}, ${num()} os.`,'type'],['Termin i miejsce',`${fmtDate(S.date)} (${S.flex}), ${S.city||'[MIASTO]'}, ${S.dist}`,'basics'],['Sala',`Układ ${S.layout.toLowerCase()}, sale do pracy w grupach: ${S.breakout.toLowerCase()}`,'space'],['Usługi',chosenSvc().map(k=>SVCNAME[k]+': '+svcDetail(k)).join('\n')||'Brak','services']];
+ return{k:'Zapytanie',t:'Budżet i wysyłka',lead:`Sprawdź zapytanie. Wyślemy je do ${esc((VENUES.find(x=>x.id===S.chosen)||{name:'wybranego obiektu'}).name)}, a potwierdzenie dostaniesz w ciągu 1 dnia roboczego.`,aside:true,
+ notes:[['Budżet i priorytet','Całe zapytanie z możliwością poprawek','Opcjonalne konto do śledzenia statusu'],['Dołącza wybrany obiekt i kosztorys do zapytania','Wysyła zapytanie i potwierdzenie mailem']],
  body:`<div class="blk"><div class="form">
   <div class="fld"><label for="budget">Budżet na osobę (zł)</label><input id="budget" inputmode="numeric" data-bind="budget" placeholder="np. 600" value="${esc(S.budget)}"></div>
   <div class="fld"><label for="priority">Co jest najważniejsze</label>${sel('priority',S.priority,['Stosunek ceny do jakości','Najniższa cena','Lokalizacja','Standard obiektu'])}</div>
@@ -749,15 +749,15 @@ budget(){const rows=[['Wydarzenie',`${S.type||'Nie wybrano'}, ${S.days}, ${num()
   <div class="fld"><label for="name">Imię i nazwisko</label><input id="name" data-bind="name" placeholder="Jan Kowalski" value="${esc(S.name)}"></div>
   <div class="fld"><label for="email">E-mail służbowy</label><input id="email" type="email" data-bind="email" placeholder="jan.kowalski@firma.pl" value="${esc(S.email)}"></div>
   <div class="fld wide">${chk('account',S.account,'Załóż konto, żeby śledzić status zapytania i porównywać oferty')}</div>
- </div></div>`,back:'services',next:'sent',nextL:'Wyślij zapytanie'}},
+ </div></div>`,back:'compare',backL:'Wróć do porównania',next:'sent',nextL:'Wyślij zapytanie'}},
 
-sent(){const n=matches().length;return{k:'Gotowe',t:'',lead:'',aside:false,
- notes:[['Potwierdzenie i co dzieje się dalej'],['Wysyła zapytanie do pasujących obiektów','Wysyła potwierdzenie mailem']],
+sent(){const vs=VENUES.find(x=>x.id===S.chosen)||VENUES[0];return{k:'Gotowe',t:'',lead:'',aside:false,
+ notes:[['Potwierdzenie i co dzieje się dalej'],['Wysyła zapytanie do wybranego obiektu','Wysyła potwierdzenie mailem']],
  body:`<div class="fin"><svg class="big" viewBox="0 0 120 120" aria-hidden="true"><circle class="c" cx="60" cy="60" r="54" fill="none" stroke="var(--brand)" stroke-width="6"/><path class="t" d="M38 62 l15 15 l30 -32" fill="none" stroke="var(--brand)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
  <h2>Zapytanie wysłane${S.name?`, ${esc(S.name.split(' ')[0])}`:''}</h2>
- <p class="muted" style="margin:0;font-size:17px;max-width:500px">Trafiło do ${n} ${pl(n,'obiektu','obiektów','obiektów')}. Potwierdzenie wysłaliśmy na ${esc(S.email||'Twój e-mail')}.</p>
- <div class="next"><div><b>1 dzień</b>roboczy na pierwsze oferty</div><div><b>${n}</b>${pl(n,'obiekt','obiekty','obiektów')} w porównaniu</div><div><b>1 panel</b>Status, wiadomości i plan w jednym miejscu</div></div>
- <button class="btn pri" data-act="go" data-v="venues" style="margin-top:6px">Zobacz dopasowane obiekty</button></div>`,full:true}},
+ <p class="muted" style="margin:0;font-size:17px;max-width:500px">Trafiło do ${esc(vs.name)}. Potwierdzenie wysłaliśmy na ${esc(S.email||'Twój e-mail')}.</p>
+ <div class="next"><div><b>1 dzień</b>roboczy na potwierdzenie z obiektu</div><div><b>${zl(cost(vs).total)}</b>szacowany koszt całości</div><div><b>1 panel</b>Status, wiadomości i plan w jednym miejscu</div></div>
+ <button class="btn pri" data-act="go" data-v="plan" style="margin-top:6px">Zobacz gotowy plan</button></div>`,full:true}},
 
 venues(){const m=matches();const best=m[0]&&m[0].v.id;
  const need=chosenSvc().filter(k=>m.some(x=>!x.v[k]));
@@ -771,7 +771,7 @@ venues(){const m=matches();const best=m[0]&&m[0].v.id;
  tools:`<div class="fld" style="flex-direction:row;align-items:center;gap:10px;margin-top:18px"><label for="sort">Sortuj</label><div style="width:240px">${sel('sort',{match:'Najlepsze dopasowanie',cap:'Najmniejsza sala',missing:'Najmniej braków'}[S.sort],['Najlepsze dopasowanie','Najmniejsza sala','Najmniej braków'])}</div></div>`,
  body:`${m.length?`<div class="vgrid">${cards}</div>`:`<div class="empty"><strong>Żaden obiekt nie spełnia wymagań.</strong> Zmniejsz liczbę osób albo zmień typ miejsca. <div style="margin-top:14px;display:flex;gap:10px"><button class="btn sm" data-act="go" data-v="basics">Zmień liczbę osób</button><button class="btn sm" data-act="go" data-v="space">Zmień typ miejsca</button></div></div>`}
  ${need.length?`<div class="blk" style="margin-top:44px"><h2>Usługodawcy, którzy uzupełnią braki</h2><p class="sub">Wybrany trafi do planu, jeśli obiekt nie ma tej usługi na miejscu.</p><div class="provs">${need.flatMap(k=>PROV[k].map(p=>{const on=S.prov[k]===p[0];return `<div class="pv ${on?'sel':''}">${ph(P[k],400)}<div class="b"><span class="k">${SVCNAME[k]}</span><strong>${p[1]}</strong><small>${p[2]}</small><button class="btn sm ${on?'pri':''}" data-act="prov" data-v="${k}|${p[0]}">${on?'Wybrany':'Wybierz'}</button></div></div>`})).join('')}</div></div>`:''}`,
- back:'budget',backL:'Wróć do zapytania',next:'compare',nextL:'Porównaj wybrane',dis:S.compare.length<2,
+ back:'services',backL:'Wróć do ankiety',next:'compare',nextL:'Porównaj wybrane',dis:S.compare.length<2,
  info:`<div class="thumbs">${S.compare.map(id=>ph(P[VENUES.find(v=>v.id===id).ill],120)).join('')}</div><span>Wybrane do porównania: <strong>${S.compare.length} z 3</strong></span>`}},
 
 compare(){const L=S.compare.map(id=>match(VENUES.find(v=>v.id===id))).filter(Boolean);
@@ -799,7 +799,7 @@ plan(){const v=VENUES.find(x=>x.id===S.chosen)||VENUES[0];
  <div class="two"><div class="pane"><h3>Harmonogram, dzień 1</h3><div class="tl">${tl.map(t=>`<div class="tli"><b>${t[0]}</b><span>${esc(t[1])}</span></div>`).join('')}</div></div>
  <div class="pane cost"><h3>Kosztorys</h3>${C.L.map(c=>`<div class="row"><span>${esc(c[0])}<small>${esc(c[1])}</small></span><span class="amt">${zl(c[2])}</span></div>`).join('')}<div class="row"><span>Razem<small>${zl(C.pp)} na osobę</small></span><span class="big">${zl(C.total)}</span></div>${budgetTag(C)}<div class="cbar">${C.L.map((c,i)=>`<i style="flex:${c[2]};opacity:${1-i*.12}" title="${esc(c[0])}"></i>`).join('')}</div>${PRICE_NOTE}</div></div>
  <div class="pane" style="margin-top:20px"><h3>Do zrobienia${S.date?'':' <small style="font-family:Instrument Sans,sans-serif;font-weight:400;font-size:13.5px;color:var(--mut)">(podaj termin w kroku 2, a pokażemy konkretne daty)</small>'}</h3>${tasksHTML()}</div>`,
- back:'compare',backL:'Wróć do porównania',next:'panel',nextL:'Przejdź do panelu wydarzenia'}},
+ back:'sent',backL:'Wstecz',next:'panel',nextL:'Przejdź do panelu wydarzenia'}},
 
 panel(){const v=VENUES.find(x=>x.id===S.chosen)||VENUES[0];
  const items=[{k:'venue',n:`Sala w ${v.name}`,d:`${S.layout}, ${num()} os.`,img:P[v.ill],base:'ok'},...chosenSvc().map(k=>({k,n:SVCNAME[k]+(v[k]?'':`, ${provName(k)||'usługodawca z zewnątrz'}`),d:svcDetail(k),img:P[k],base:v[k]?'ok':'offer'}))];
@@ -816,12 +816,12 @@ panel(){const v=VENUES.find(x=>x.id===S.chosen)||VENUES[0];
 };
 
 function progress(){
- const sv=['type','basics','space','services','budget'];const i=sv.indexOf(S.screen);
- if(i>=0)return{pct:Math.round((i+1)/5*100),unit:'ankiety',title:`Krok ${i+1} z 5`,sub:i===4?'Ostatni krok przed wysyłką':`Jeszcze ${4-i} ${pl(4-i,'krok','kroki','kroków')}`,dots:5,on:i+1};
- const ph=['sent','venues','compare','plan','panel'];const j=ph.indexOf(S.screen);
- let pct=[55,65,75,90,0][j];
+ const sv=['basics','type','space','services'];const i=sv.indexOf(S.screen);
+ if(i>=0)return{pct:Math.round((i+1)/4*100),unit:'ankiety',title:`Krok ${i+1} z 4`,sub:i===3?'Ostatni krok ankiety':`Jeszcze ${3-i} ${pl(3-i,'krok','kroki','kroków')}`,dots:4,on:i+1};
+ const ph=['venues','compare','budget','sent','plan','panel'];const j=ph.indexOf(S.screen);
+ let pct=[45,55,65,75,90,0][j];
  if(S.screen==='panel'){const v=VENUES.find(x=>x.id===S.chosen)||VENUES[0];const items=['venue',...chosenSvc()];const ok=items.filter(k=>k==='venue'||v[k]||S.accepted[k]).length;pct=Math.round(90+10*ok/items.length)}
- return{pct,unit:'gotowe',title:['Zapytanie wysłane','Wybór obiektu','Porównanie ofert','Plan gotowy','Przygotowania'][j],sub:pct>=100?'Wszystko potwierdzone':'Całe wydarzenie',dots:0};
+ return{pct,unit:'gotowe',title:['Wybór obiektu','Porównanie ofert','Zapytanie','Zapytanie wysłane','Plan gotowy','Przygotowania'][j],sub:pct>=100?'Wszystko potwierdzone':'Całe wydarzenie',dots:0};
 }
 function ring(){const p=progress();const C=2*Math.PI*44;const from=S._prevPct==null?0:S._prevPct;S._prevPct=p.pct;
  const off=x=>(C*(1-x/100)).toFixed(1);
@@ -914,7 +914,7 @@ const CLIENTH={ogolna:'ogolna',zabka:'Zabka',pg:'PG',hebe:'Hebe',intermarche:'In
 function go(s){S.screen=s;render();window.scrollTo(0,0);try{const h=HASH[s];if(h&&location.hash!=='#'+h)history.replaceState(null,'','#'+h)}catch(e){}}
 function fromHash(){const h=(location.hash||'').slice(1).toLowerCase();if(!h)return false;
  if(CLIENTH[h]&&typeof applyTheme==='function'){applyTheme(CLIENTH[h]);S.screen='home';render();return true}
- const sc=Object.keys(HASH).find(k=>HASH[k]===h);if(sc){if(sc!=='home'&&sc!=='type'&&!S.type){Object.assign(S,{type:'Konferencja'})}S.screen=sc;render();window.scrollTo(0,0);return true}
+ const sc=Object.keys(HASH).find(k=>HASH[k]===h);if(sc){if(sc!=='home'&&sc!=='basics'&&!S.type){Object.assign(S,{type:'Konferencja'})}S.screen=sc;render();window.scrollTo(0,0);return true}
  return false}
 window.addEventListener('hashchange',fromHash);
 function setPath(p,val){const k=p.split('.');let o=S;while(k.length>1)o=o[k.shift()];o[k[0]]=val}
@@ -926,14 +926,14 @@ document.addEventListener('click',e=>{
  if(a==='type'){S.type=v;return render()}
  if(a==='layout'){S.layout=v;return render()}
  if(a==='svc'){S.svc[v]=!S.svc[v];return render()}
- if(a==='tpl'){const t=TEMPLATES[v];Object.assign(S,{type:t.type,people:t.people,days:t.days,layout:t.layout,breakout:t.breakout,svc:{...t.svc}});return go('basics')}
+ if(a==='tpl'){const t=TEMPLATES[v];Object.assign(S,{type:t.type,people:t.people,days:t.days,layout:t.layout,breakout:t.breakout,svc:{...t.svc}});return go(S.screen==='type'?'space':'basics')}
  if(a==='cmp'){S.compare=S.compare.includes(v)?S.compare.filter(x=>x!==v):[...S.compare,v];return render()}
  if(a==='inc'){const [k,d]=v.split('|');S.q[k]=Math.max(0,qv(k)+parseInt(d,10));return render()}
  if(a==='tip'){const t=TIPS.find(x=>x.id===v);if(t.svc)S.svc[t.svc]=true;else S.reqs[t.req]=true;return render()}
  if(a==='pcat'){S._pCats=S._pCats||{};S._pCats[v]=!S._pCats[v];el.setAttribute('aria-pressed',S._pCats[v]);return}
  if(a==='scroll'){const t=document.getElementById(v);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}
  if(a==='prov'){const [k,id]=v.split('|');S.prov[k]=S.prov[k]===id?null:id;return render()}
- if(a==='choose'){S.chosen=v;return go('plan')}
+ if(a==='choose'){S.chosen=v;return go('budget')}
  if(a==='task'){S.tasks[v]=!S.tasks[v];return render()}
  if(a==='accept'){S.accepted[v]=true;return render()}
  if(a==='notes'){S.notes=!S.notes;return render()}
