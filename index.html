@@ -507,8 +507,8 @@ const PROV={
  dekoracje:[['d1','[Pracownia dekoracji A]','Branding sali, scenografia'],['d2','[Kwiaciarnia B]','Florystyka eventowa']]
 };
 const ORDER=['basics','type','space','services','venues','compare','budget','sent','plan','panel'];
-const NAV=[['Ankieta',[['basics','Kto, kiedy, gdzie'],['type','Rodzaj wydarzenia'],['space','Przestrzeń'],['services','Usługi']]],['Wybór i zapytanie',[['venues','Dopasowane obiekty'],['compare','Porównanie ofert'],['budget','Budżet i wysyłka']]],['Realizacja',[['plan','Gotowy plan'],['panel','Panel wydarzenia']]]];
-const SCREENS=[['home','Strona startowa'],['basics','Kto, kiedy, gdzie'],['type','Rodzaj wydarzenia'],['space','Przestrzeń'],['services','Usługi'],['venues','Dopasowane obiekty'],['compare','Porównanie ofert'],['budget','Budżet i wysyłka'],['sent','Zapytanie wysłane'],['plan','Gotowy plan'],['panel','Panel wydarzenia']];
+const NAV=[['Ankieta',[['basics','Kto, kiedy, gdzie'],['type','Rodzaj wydarzenia'],['space','Przestrzeń'],['services','Usługi']]],['Wybór i zapytanie',[['venues','Dopasowane obiekty'],['compare','Porównanie ofert'],['budget','Zapytanie i wysyłka']]],['Realizacja',[['plan','Gotowy plan'],['panel','Panel wydarzenia']]]];
+const SCREENS=[['home','Strona startowa'],['basics','Kto, kiedy, gdzie'],['type','Rodzaj wydarzenia'],['space','Przestrzeń'],['services','Usługi'],['venues','Dopasowane obiekty'],['compare','Porównanie ofert'],['budget','Zapytanie i wysyłka'],['sent','Zapytanie wysłane'],['plan','Gotowy plan'],['panel','Panel wydarzenia']];
 
 function fresh(){return{screen:'home',notes:true,type:null,people:'80',days:'2 dni',date:'',flex:'± 1 tydzień',city:'',dist:'do 50 km',layout:'Teatralny',breakout:'3 sale',vtype:'Bez znaczenia',
  reqs:{dzienne:true,bariery:true,parking:false,teren:false},
@@ -564,6 +564,7 @@ function matches(){
  if(S.sort==='match')m.sort((a,b)=>b.score-a.score);
  if(S.sort==='cap')m.sort((a,b)=>a.v.cap-b.v.cap);
  if(S.sort==='missing')m.sort((a,b)=>a.missing.length-b.missing.length);
+ if(S.sort==='price')m.sort((a,b)=>cost(a.v).total-cost(b.v).total);
  return m;
 }
 function minArea(){const l=LAYOUTS.find(x=>x[0]===S.layout)||LAYOUTS[0];return Math.round(num()*l[2]/10)*10}
@@ -711,8 +712,8 @@ type(){return{k:'Krok 2 z 4',t:'Co organizujesz?',lead:'Wybierz rodzaj wydarzeni
  <div class="blk"><h2>Albo zacznij od gotowej propozycji</h2><div class="tpls">${Object.entries(TEMPLATES).map(([k,t])=>`<button class="tpl" data-act="tpl" data-v="${k}">${ph(P[t.img],200)}<span><strong>${t.label}</strong><small>${t.sub}</small></span></button>`).join('')}</div></div>`,
  back:'basics',next:'space',dis:!S.type}},
 
-basics(){return{k:'Krok 1 z 4',t:'Kto, kiedy, gdzie?',lead:'Podstawy, od których zależy, które obiekty w ogóle wchodzą w grę.',aside:true,
- notes:[['Liczbę osób, termin i jego elastyczność','Miasto i maksymalną odległość','Liczbę pasujących obiektów na karcie'],['Odrzuca obiekty, które nie pomieszczą grupy','Sprawdza dostępność w terminie']],
+basics(){return{k:'Krok 1 z 4',t:'Kto, kiedy, gdzie i za ile?',lead:'Podstawy, od których zależy, które obiekty w ogóle wchodzą w grę, także budżet.',aside:true,
+ notes:[['Liczbę osób, termin i jego elastyczność','Miasto i maksymalną odległość','Budżet na osobę i co jest najważniejsze'],['Odrzuca obiekty, które nie pomieszczą grupy','Sprawdza dostępność w terminie','Oznacza obiekty w budżecie i ponad nim']],
  body:`<div class="form">
   <div class="fld"><label for="people">Liczba uczestników</label><input id="people" type="number" min="1" data-bind="people" value="${esc(S.people)}"></div>
   <div class="fld"><label for="days">Czas trwania</label>${sel('days',S.days,['Kilka godzin','1 dzień','2 dni','3 dni','4 dni lub więcej'])}</div>
@@ -720,6 +721,8 @@ basics(){return{k:'Krok 1 z 4',t:'Kto, kiedy, gdzie?',lead:'Podstawy, od któryc
   <div class="fld"><label for="flex">Elastyczność terminu</label>${sel('flex',S.flex,['Tylko ta data','± 3 dni','± 1 tydzień','Dowolny dzień w miesiącu'])}</div>
   <div class="fld"><label for="city">Miasto lub region</label><input id="city" data-bind="city" placeholder="np. Warszawa" value="${esc(S.city)}"></div>
   <div class="fld"><label for="dist">Maksymalna odległość</label>${sel('dist',S.dist,['w mieście','do 25 km','do 50 km','do 100 km','bez ograniczeń'])}</div>
+  <div class="fld"><label for="budget">Budżet na osobę (zł)</label><input id="budget" inputmode="numeric" data-bind="budget" placeholder="np. 600" value="${esc(S.budget)}"></div>
+  <div class="fld"><label for="priority">Co jest najważniejsze</label>${sel('priority',S.priority,['Stosunek ceny do jakości','Najniższa cena','Lokalizacja','Standard obiektu'])}</div>
  </div>`,back:'home',backL:'Strona startowa',next:'type'}},
 
 space(){return{k:'Krok 3 z 4',t:'Jak ma wyglądać sala?',lead:'Nie musisz znać metrażu. Wybierz układ, a podpowiemy, jakiej sali szukać.',aside:true,
@@ -737,14 +740,10 @@ services(){return{k:'Krok 4 z 4',t:'Czego potrzebujesz na miejscu?',lead:'Zaznac
  body:`<div class="blk"><div class="tiles svc">${SVC.map(s=>tileBtn(S.svc[s[0]],'svc',s[0],P[s[0]],s[1],s[2])).join('')}</div></div>
  ${chosenSvc().length?`<div class="blk"><h2>Ile i jak?</h2>${chosenSvc().map(detail).join('')}</div>`:''}`,back:'space',next:'venues',nextL:'Pokaż dopasowane obiekty'}},
 
-budget(){const rows=[['Obiekt',(()=>{const v=VENUES.find(x=>x.id===S.chosen);return v?`${v.name}, ${v.kind.toLowerCase()}, ${zl(cost(v).total)}`:'Nie wybrano'})(),'compare'],['Wydarzenie',`${S.type||'Nie wybrano'}, ${S.days}, ${num()} os.`,'type'],['Termin i miejsce',`${fmtDate(S.date)} (${S.flex}), ${S.city||'[MIASTO]'}, ${S.dist}`,'basics'],['Sala',`Układ ${S.layout.toLowerCase()}, sale do pracy w grupach: ${S.breakout.toLowerCase()}`,'space'],['Usługi',chosenSvc().map(k=>SVCNAME[k]+': '+svcDetail(k)).join('\n')||'Brak','services']];
- return{k:'Zapytanie',t:'Budżet i wysyłka',lead:`Sprawdź zapytanie. Wyślemy je do ${esc((VENUES.find(x=>x.id===S.chosen)||{name:'wybranego obiektu'}).name)}, a potwierdzenie dostaniesz w ciągu 1 dnia roboczego.`,aside:true,
- notes:[['Budżet i priorytet','Całe zapytanie z możliwością poprawek','Opcjonalne konto do śledzenia statusu'],['Dołącza wybrany obiekt i kosztorys do zapytania','Wysyła zapytanie i potwierdzenie mailem']],
- body:`<div class="blk"><div class="form">
-  <div class="fld"><label for="budget">Budżet na osobę (zł)</label><input id="budget" inputmode="numeric" data-bind="budget" placeholder="np. 600" value="${esc(S.budget)}"></div>
-  <div class="fld"><label for="priority">Co jest najważniejsze</label>${sel('priority',S.priority,['Stosunek ceny do jakości','Najniższa cena','Lokalizacja','Standard obiektu'])}</div>
- </div></div>
- <div class="blk"><h2>Twoje zapytanie</h2><div class="review">${rows.map(r=>`<div class="r"><span>${r[0]}</span><div>${esc(r[1])}</div><button class="linkbtn" data-act="go" data-v="${r[2]}">Zmień</button></div>`).join('')}</div></div>
+budget(){const rows=[['Obiekt',(()=>{const v=VENUES.find(x=>x.id===S.chosen);return v?`${v.name}, ${v.kind.toLowerCase()}, ${zl(cost(v).total)}`:'Nie wybrano'})(),'compare'],['Wydarzenie',`${S.type||'Nie wybrano'}, ${S.days}, ${num()} os.`,'type'],['Termin i miejsce',`${fmtDate(S.date)} (${S.flex}), ${S.city||'[MIASTO]'}, ${S.dist}`,'basics'],['Sala',`Układ ${S.layout.toLowerCase()}, sale do pracy w grupach: ${S.breakout.toLowerCase()}`,'space'],['Usługi',chosenSvc().map(k=>SVCNAME[k]+': '+svcDetail(k)).join('\n')||'Brak','services'],['Budżet',S.budget?`${S.budget} zł na osobę, ${S.priority.toLowerCase()}`:`Nie podano, ${S.priority.toLowerCase()}`,'basics']];
+ return{k:'Zapytanie',t:'Sprawdź i wyślij zapytanie',lead:`Sprawdź zapytanie. Wyślemy je do ${esc((VENUES.find(x=>x.id===S.chosen)||{name:'wybranego obiektu'}).name)}, a potwierdzenie dostaniesz w ciągu 1 dnia roboczego.`,aside:true,
+ notes:[['Wybrany obiekt z kosztem','Całe zapytanie z możliwością poprawek','Opcjonalne konto do śledzenia statusu'],['Dołącza wybrany obiekt i kosztorys do zapytania','Wysyła zapytanie i potwierdzenie mailem']],
+ body:`<div class="blk"><h2>Twoje zapytanie</h2><div class="review">${rows.map(r=>`<div class="r"><span>${r[0]}</span><div>${esc(r[1])}</div><button class="linkbtn" data-act="go" data-v="${r[2]}">Zmień</button></div>`).join('')}</div></div>
  <div class="blk"><h2>Dane kontaktowe</h2><div class="form">
   <div class="fld"><label for="name">Imię i nazwisko</label><input id="name" data-bind="name" placeholder="Jan Kowalski" value="${esc(S.name)}"></div>
   <div class="fld"><label for="email">E-mail służbowy</label><input id="email" type="email" data-bind="email" placeholder="jan.kowalski@firma.pl" value="${esc(S.email)}"></div>
@@ -768,7 +767,7 @@ venues(){const m=matches();const best=m[0]&&m[0].v.id;
  <button class="btn sm ${on?'pri':''}" data-act="cmp" data-v="${v.id}" ${!on&&S.compare.length>=3?'disabled':''}>${on?'Dodano do porównania':'Dodaj do porównania'}</button></div></article>`}).join('');
  return{k:'Wybór',t:`${m.length} ${pl(m.length,'obiekt pasuje','obiekty pasują','obiektów pasuje')} do zapytania`,lead:'Dodaj do 3 obiektów do porównania. Żółte oznaczenie to usługa, którą zamówimy u usługodawcy z zewnątrz.',aside:false,full:true,
  notes:[['Krótką listę obiektów ze zdjęciami','Co jest na miejscu, a co z zewnątrz','Usługodawców do uzupełnienia braków'],['Zbiera oferty od obiektów','Wskazuje najlepsze dopasowanie']],
- tools:`<div class="fld" style="flex-direction:row;align-items:center;gap:10px;margin-top:18px"><label for="sort">Sortuj</label><div style="width:240px">${sel('sort',{match:'Najlepsze dopasowanie',cap:'Najmniejsza sala',missing:'Najmniej braków'}[S.sort],['Najlepsze dopasowanie','Najmniejsza sala','Najmniej braków'])}</div></div>`,
+ tools:`<div class="fld" style="flex-direction:row;align-items:center;gap:10px;margin-top:18px"><label for="sort">Sortuj</label><div style="width:240px">${sel('sort',{match:'Najlepsze dopasowanie',price:'Najniższa cena',cap:'Najmniejsza sala',missing:'Najmniej braków'}[S.sort],['Najlepsze dopasowanie','Najniższa cena','Najmniejsza sala','Najmniej braków'])}</div></div>`,
  body:`${m.length?`<div class="vgrid">${cards}</div>`:`<div class="empty"><strong>Żaden obiekt nie spełnia wymagań.</strong> Zmniejsz liczbę osób albo zmień typ miejsca. <div style="margin-top:14px;display:flex;gap:10px"><button class="btn sm" data-act="go" data-v="basics">Zmień liczbę osób</button><button class="btn sm" data-act="go" data-v="space">Zmień typ miejsca</button></div></div>`}
  ${need.length?`<div class="blk" style="margin-top:44px"><h2>Usługodawcy, którzy uzupełnią braki</h2><p class="sub">Wybrany trafi do planu, jeśli obiekt nie ma tej usługi na miejscu.</p><div class="provs">${need.flatMap(k=>PROV[k].map(p=>{const on=S.prov[k]===p[0];return `<div class="pv ${on?'sel':''}">${ph(P[k],400)}<div class="b"><span class="k">${SVCNAME[k]}</span><strong>${p[1]}</strong><small>${p[2]}</small><button class="btn sm ${on?'pri':''}" data-act="prov" data-v="${k}|${p[0]}">${on?'Wybrany':'Wybierz'}</button></div></div>`})).join('')}</div></div>`:''}`,
  back:'services',backL:'Wróć do ankiety',next:'compare',nextL:'Porównaj wybrane',dis:S.compare.length<2,
@@ -876,10 +875,10 @@ function tasksHTML(){const T=taskList();const done=T.filter(t=>S.tasks[t[1]]).le
  <form class="addt" data-form="addtask"><input id="newtask" aria-label="Nowe zadanie" placeholder="Dopisz własne zadanie, np. zamówić gadżety"><select id="newtaskd" aria-label="Termin" style="font:inherit;border:1.5px solid var(--line);border-radius:12px;padding:0 10px;background:#fff"><option value="0">teraz</option><option value="14">2 tyg. przed</option><option value="7">tydzień przed</option><option value="1">dzień przed</option><option value="-2">po wydarzeniu</option></select><button class="btn sm pri" type="submit">Dodaj</button></form>`}
 function sumOf(id){
  if(id==='type')return [S.type,S.type?num()+' os.':''].filter(Boolean).join(', ');
- if(id==='basics')return [S.days,S.city].filter(Boolean).join(', ');
+ if(id==='basics')return [S.days,S.city,S.budget?S.budget+' zł/os.':''].filter(Boolean).join(', ');
  if(id==='space')return 'Układ '+S.layout.toLowerCase();
  if(id==='services'){const n=chosenSvc().length;return n?`${n} ${pl(n,'usługa','usługi','usług')}`:'Bez usług'}
- if(id==='budget')return S.budget?`${S.budget} zł na osobę`:'';
+ if(id==='budget')return S.email||'';
  if(id==='venues')return S.compare.length?`${S.compare.length} w porównaniu`:'';
  if(id==='compare'){const v=VENUES.find(x=>x.id===S.chosen);return v?`Wybrano ${v.name}`:''}
  if(id==='plan'){const T=taskList();return `${T.filter(t=>S.tasks[t[1]]).length} z ${T.length} zadań`}
@@ -944,9 +943,9 @@ document.addEventListener('change',e=>{
  const el=e.target;
  if(el.matches('[data-jump]'))return go(el.value);
  if(!el.dataset.bind||rendering)return;
- if(el.dataset.bind==='sort'){S.sort={'Najlepsze dopasowanie':'match','Najmniejsza sala':'cap','Najmniej braków':'missing'}[el.value];return render()}
+ if(el.dataset.bind==='sort'){S.sort={'Najlepsze dopasowanie':'match','Najniższa cena':'price','Najmniejsza sala':'cap','Najmniej braków':'missing'}[el.value];return render()}
  const isQ=el.dataset.bind.startsWith('q.')&&el.type==='number';
- setPath(el.dataset.bind,el.type==='checkbox'?el.checked:isQ?Math.max(0,parseInt(el.value,10)||0):el.value);render();
+ setPath(el.dataset.bind,el.type==='checkbox'?el.checked:isQ?Math.max(0,parseInt(el.value,10)||0):el.value);if(el.dataset.bind==='priority')S.sort=el.value==='Najniższa cena'?'price':'match';render();
 });
 document.addEventListener('submit',e=>{
  if(e.target.matches('[data-form="addtask"]')){e.preventDefault();const t=document.getElementById('newtask').value.trim();if(!t)return;S.customTasks.push({t,d:+document.getElementById('newtaskd').value});render();return}
