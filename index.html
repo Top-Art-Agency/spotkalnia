@@ -205,7 +205,7 @@ h1,h2,h3,.d{font-family:'Bricolage Grotesque','Instrument Sans',system-ui,sans-s
 .sb li.on{opacity:1}
 .sb li b{display:block;color:#fff;font-size:19px}
 .sb li .n{flex:none;width:34px;height:34px;border-radius:10px;background:var(--pop);color:var(--on-pop);display:flex;align-items:center;justify-content:center;font:800 15px 'Bricolage Grotesque',sans-serif}
-.stage{position:relative;height:440px}
+.stage{position:relative;height:440px;max-width:520px;width:100%;justify-self:center}
 .slip{position:absolute;left:50%;top:50%;width:230px;margin:-62px 0 0 -115px;background:var(--paper);color:var(--ink);border-radius:14px;padding:14px 16px;box-shadow:0 18px 40px rgba(0,0,0,.3);font-size:13.5px;
  transform:translate(calc(var(--x)*(1 - var(--c,0))*1px),calc(var(--y)*(1 - var(--c,0))*1px)) rotate(calc(var(--r)*(1 - var(--c,0))*1deg)) scale(calc(1 - var(--c,0)*.35));opacity:calc(1 - var(--c,0)*1.4)}
 .slip small{display:block;color:var(--mut)}.slip b{display:block;font:800 22px 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;margin-top:6px}
@@ -222,17 +222,16 @@ h1,h2,h3,.d{font-family:'Bricolage Grotesque','Instrument Sans',system-ui,sans-s
 @media (max-width:900px){.sb .grid{grid-template-columns:minmax(0,1fr);gap:10px}.stage{height:300px;transform:scale(.8)}.sb li{font-size:14px}.sb li b{font-size:16px}.sb ul{margin-top:14px;gap:8px}}
 </style>
 <section class="scene sb" data-scene="bill" style="height:240vh"><div class="stick"><div class="wrap grid">
- <div><span class="k">Co zyskuje zespół</span><h2>Cztery umowy po stronie agencji, jedna faktura po stronie firmy.</h2>
+ <div><span class="k">Co zyskuje zespół</span><h2>Umowy i płatności po stronie agencji, jedna faktura dla Żabki.</h2>
   <ul id="gains">
    <li><span class="n">1</span><div><b>Wynegocjowane stawki</b>Obiekty partnerskie Topart mają niższe ceny niż w zapytaniu na własną rękę.</div></li>
    <li><span class="n">2</span><div><b>Propozycje w 48 godzin</b>Od wysłania zapytania do porównania gotowych ofert.</div></li>
    <li><span class="n">3</span><div><b>Prostsza ścieżka zakupowa</b>Podpisujemy umowy i płacimy obiektom. Nikt nie dodaje ich do systemu zakupowego.</div></li>
   </ul></div>
  <div class="stage" aria-hidden="true">
-  <div class="slip" style="--x:-150;--y:-140;--r:-9"><small>Obiekt A</small>Wynajem sal<b>28 400 zł</b><span class="u">osobna umowa</span></div>
-  <div class="slip" style="--x:140;--y:-110;--r:7"><small>Obiekt A</small>Nocleg<b>34 600 zł</b><span class="u">osobna umowa</span></div>
-  <div class="slip" style="--x:-130;--y:120;--r:6"><small>Firma cateringowa</small>Catering<b>36 900 zł</b><span class="u">nowy dostawca w systemie</span></div>
-  <div class="slip" style="--x:150;--y:140;--r:-6"><small>Firma AV</small>Technika AV<b>18 200 zł</b><span class="u">nowy dostawca w systemie</span></div>
+  <div class="slip" style="--x:-110;--y:-130;--r:-8"><small>Obiekt A</small>Sale i nocleg<b>63 000 zł</b><span class="u">nowy dostawca w systemie</span></div>
+  <div class="slip" style="--x:120;--y:-20;--r:7"><small>Firma cateringowa</small>Catering<b>36 900 zł</b><span class="u">nowy dostawca w systemie</span></div>
+  <div class="slip" style="--x:-90;--y:130;--r:5"><small>Firma AV</small>Technika AV<b>18 200 zł</b><span class="u">nowy dostawca w systemie</span></div>
   <div class="inv"><div class="hd"><div><h3>Faktura Topart</h3><small>Konferencja, Poznań, 100 osób</small></div><span class="one">Jedna faktura</span></div>
    <div class="ln"><span>Sale, stawka partnerska</span><span>28 400 zł</span></div>
    <div class="ln"><span>Nocleg</span><span>34 600 zł</span></div>
