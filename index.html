@@ -1053,7 +1053,7 @@ function exampleTicket(k,o={}){const t=TEMPLATES[k];
 function home(){
  return `<div class="home">
  <nav class="nav"><button class="logo" data-act="go" data-v="home"><span class="mark">${I.mark}</span>${APP}</button>
- <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${CLIENT?`<span class="client">Wersja dla: ${CLIENT}</span>`:''}<label for="jump" class="sr">Przejdź do ekranu</label><select id="jump" class="hsel" data-jump>${SCREENS.map(s=>`<option value="${s[0]}" ${s[0]===S.screen?'selected':''}>${s[1]}</option>`).join('')}</select><button class="ptog dark ${S.notes?'on':''}" data-act="notes" aria-pressed="${S.notes}"><b></b>Opisy dla prezentacji</button><button class="btn ghost sm" data-act="scroll" data-v="partnerzy">Dla partnerów</button>${userCard(true)}<button class="btn pop sm" data-act="go" data-v="basics">Zaplanuj wydarzenie</button></div></nav>
+ <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><label for="jump" class="sr">Przejdź do ekranu</label><select id="jump" class="hsel" data-jump>${SCREENS.map(s=>`<option value="${s[0]}" ${s[0]===S.screen?'selected':''}>${s[1]}</option>`).join('')}</select><button class="ptog dark ${S.notes?'on':''}" data-act="notes" aria-pressed="${S.notes}"><b></b>Opisy dla prezentacji</button><button class="btn ghost sm" data-act="scroll" data-v="partnerzy">Dla partnerów</button>${userCard(true)}<button class="btn pop sm" data-act="go" data-v="basics">Zaplanuj wydarzenie</button></div></nav>
  <section class="hx">
   <div>
    <h1>Cyfrowy asystent menedżera, <span>który zamienia potrzeby zespołu w gotowy plan wydarzenia firmowego.</span></h1>
@@ -1336,7 +1336,7 @@ function sumOf(id){
  return '';
 }
 function sidebar(){const ci=ORDER.indexOf(S.screen);let n=0;
- return `<aside class="sb"><button class="logo" data-act="go" data-v="home"><span class="mark">${I.mark}</span>${APP}</button>${CLIENT?`<span class="client">Wersja dla: ${CLIENT}</span>`:''}
+ return `<aside class="sb"><button class="logo" data-act="go" data-v="home"><span class="mark">${I.mark}</span>${APP}</button>
  ${NAV.map(([g,items])=>`<div class="grp">${g}</div>${items.map(([id,l])=>{n++;const oi=ORDER.indexOf(id);const cls=id===S.screen||(S.screen==='sent'&&id==='budget')?'now':oi<ci?'done':'';const sm=oi<=ci||cls==='now'?sumOf(id):'';return `<button class="si ${cls}" data-act="go" data-v="${id}"><span class="dot">${cls==='done'?I.check:n}</span><span class="sl"><span>${l}</span>${sm?`<small>${esc(sm)}</small>`:''}</span></button>`}).join('')}`).join('')}
  <div class="sbu">${userCard(true)}</div></aside>`}
 
