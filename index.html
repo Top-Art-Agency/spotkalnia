@@ -12,7 +12,7 @@
 /* VOICE: pewny siebie producent wydarzeń, spokojny, konkretny
    IDEA: jedna konferencja w Poznaniu opowiedziana od chaosu maili do dopiętego planu
    PICTURE: karta wydarzenia i mapa miasta, które zmieniają się z każdym przewinięciem
-   COLOUR/TYPE: kolory klienta z hasha (#zabka, #pg, #hebe, #intermarche), domyślnie Topart; Bricolage + Instrument Sans
+   COLOUR/TYPE: kolory Żabki; Bricolage + Instrument Sans
    LAYOUT: przyklejone sceny po ~250vh, postęp przewijania steruje animacją */
 :root{--deep:#0A3B22;--deep2:#0F4D2D;--brand:#00873E;--brand-d:#006B31;--tint:#DDF2E3;--paper:#fff;--canvas:#F3F7F1;--ink:#102016;--mut:#4B5E52;--line:#D9E5DB;--pop:#C6E84B;--on-pop:#0A3B22;--rb:none}
 *{box-sizing:border-box;min-width:0}
@@ -187,11 +187,60 @@ h1,h2,h3,.d{font-family:'Bricolage Grotesque','Instrument Sans',system-ui,sans-s
 <section class="scene s5" data-scene="compare" style="height:220vh"><div class="stick"><div class="wrap">
  <span class="k">Porównanie ofert</span><h2>Trzy obiekty, ten sam zakres, od razu widać, co mieści się w budżecie.</h2>
  <div class="cmp">
-  <div class="cv"><span class="best">Najtańsza oferta</span><h3>Obiekt A</h3><div class="t">Centrum konferencyjne, 3 km od centrum</div><div class="pp">1181 zł <small>na osobę</small></div><div class="bars"><div class="row">Sale<i style="--w:62"></i></div><div class="row">Catering<i style="--w:90"></i></div><div class="row">Nocleg<i style="--w:70"></i></div><div class="row">Technika<i style="--w:35"></i></div></div><span class="tag">W budżecie</span></div>
-  <div class="cv"><h3>Obiekt K</h3><div class="t">Restauracja z salą, nocleg z zewnątrz</div><div class="pp">1259 zł <small>na osobę</small></div><div class="bars"><div class="row">Sale<i style="--w:30"></i></div><div class="row">Catering<i style="--w:85"></i></div><div class="row">Nocleg<i style="--w:78"></i></div><div class="row">Technika<i style="--w:44"></i></div></div><span class="tag over">Ponad budżet o 59 zł / os.</span></div>
-  <div class="cv"><h3>Obiekt D</h3><div class="t">Hotel konferencyjny, 9 km od centrum</div><div class="pp">1398 zł <small>na osobę</small></div><div class="bars"><div class="row">Sale<i style="--w:96"></i></div><div class="row">Catering<i style="--w:92"></i></div><div class="row">Nocleg<i style="--w:80"></i></div><div class="row">Technika<i style="--w:40"></i></div></div><span class="tag over">Ponad budżet o 198 zł / os.</span></div>
+  <div class="cv"><span class="best">Najtańsza oferta</span><h3>Obiekt A</h3><div class="t">Centrum konferencyjne, 3 km od centrum, partner Topart</div><div class="pp">1181 zł <small>na osobę</small></div><div class="bars"><div class="row">Sale<i style="--w:62"></i></div><div class="row">Catering<i style="--w:90"></i></div><div class="row">Nocleg<i style="--w:70"></i></div><div class="row">Technika<i style="--w:35"></i></div></div><span class="tag">W budżecie</span></div>
+  <div class="cv"><h3>Obiekt K</h3><div class="t">Restauracja z salą, partner Topart, nocleg z zewnątrz</div><div class="pp">1259 zł <small>na osobę</small></div><div class="bars"><div class="row">Sale<i style="--w:30"></i></div><div class="row">Catering<i style="--w:85"></i></div><div class="row">Nocleg<i style="--w:78"></i></div><div class="row">Technika<i style="--w:44"></i></div></div><span class="tag over">Ponad budżet o 59 zł / os.</span></div>
+  <div class="cv"><h3>Obiekt D</h3><div class="t">Hotel konferencyjny, 9 km od centrum, partner Topart</div><div class="pp">1398 zł <small>na osobę</small></div><div class="bars"><div class="row">Sale<i style="--w:96"></i></div><div class="row">Catering<i style="--w:92"></i></div><div class="row">Nocleg<i style="--w:80"></i></div><div class="row">Technika<i style="--w:40"></i></div></div><span class="tag over">Ponad budżet o 198 zł / os.</span></div>
  </div>
  <p class="note">Ceny przykładowe, brutto, policzone z odpowiedzi menedżera.</p>
+</div></div></section>
+
+
+<!-- 5b. JEDNA FAKTURA -->
+<style>
+.sb .stick{background:var(--deep2)}
+.sb .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.sb h2{font-size:clamp(34px,4.2vw,60px)}
+.sb ul{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-direction:column;gap:14px}
+.sb li{display:flex;gap:14px;align-items:flex-start;font-size:17px;color:rgba(255,255,255,.82);opacity:.25;transition:opacity .4s}
+.sb li.on{opacity:1}
+.sb li b{display:block;color:#fff;font-size:19px}
+.sb li .n{flex:none;width:34px;height:34px;border-radius:10px;background:var(--pop);color:var(--on-pop);display:flex;align-items:center;justify-content:center;font:800 15px 'Bricolage Grotesque',sans-serif}
+.stage{position:relative;height:440px}
+.slip{position:absolute;left:50%;top:50%;width:230px;margin:-62px 0 0 -115px;background:var(--paper);color:var(--ink);border-radius:14px;padding:14px 16px;box-shadow:0 18px 40px rgba(0,0,0,.3);font-size:13.5px;
+ transform:translate(calc(var(--x)*(1 - var(--c,0))*1px),calc(var(--y)*(1 - var(--c,0))*1px)) rotate(calc(var(--r)*(1 - var(--c,0))*1deg)) scale(calc(1 - var(--c,0)*.35));opacity:calc(1 - var(--c,0)*1.4)}
+.slip small{display:block;color:var(--mut)}.slip b{display:block;font:800 22px 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;margin-top:6px}
+.slip .u{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:99px;background:#FFF1D6;color:#7A4E00}
+.inv{position:absolute;left:50%;top:50%;width:min(380px,100%);transform:translate(-50%,-50%) scale(calc(.85 + var(--d,0)*.15));opacity:var(--d,0);background:var(--paper);color:var(--ink);border-radius:22px;padding:24px 26px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.inv .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.inv h3{font-size:24px}.inv .hd small{color:var(--mut);font-size:13px;display:block;margin-top:4px}
+.inv .one{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:99px;background:var(--brand);color:#fff;white-space:nowrap}
+.inv .ln{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.inv .ln span:last-child{font-variant-numeric:tabular-nums}
+.inv .tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px}
+.inv .tot b{font:800 32px 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;color:var(--brand-d)}
+.inv .ps{margin-top:10px;font-size:13px;color:var(--mut)}
+@media (max-width:900px){.sb .grid{grid-template-columns:minmax(0,1fr);gap:10px}.stage{height:300px;transform:scale(.8)}.sb li{font-size:14px}.sb li b{font-size:16px}.sb ul{margin-top:14px;gap:8px}}
+</style>
+<section class="scene sb" data-scene="bill" style="height:240vh"><div class="stick"><div class="wrap grid">
+ <div><span class="k">Co zyskuje zespół</span><h2>Cztery umowy po stronie agencji, jedna faktura po stronie firmy.</h2>
+  <ul id="gains">
+   <li><span class="n">1</span><div><b>Wynegocjowane stawki</b>Obiekty partnerskie Topart mają niższe ceny niż w zapytaniu na własną rękę.</div></li>
+   <li><span class="n">2</span><div><b>Propozycje w 48 godzin</b>Od wysłania zapytania do porównania gotowych ofert.</div></li>
+   <li><span class="n">3</span><div><b>Prostsza ścieżka zakupowa</b>Podpisujemy umowy i płacimy obiektom. Nikt nie dodaje ich do systemu zakupowego.</div></li>
+  </ul></div>
+ <div class="stage" aria-hidden="true">
+  <div class="slip" style="--x:-150;--y:-140;--r:-9"><small>Obiekt A</small>Wynajem sal<b>28 400 zł</b><span class="u">osobna umowa</span></div>
+  <div class="slip" style="--x:140;--y:-110;--r:7"><small>Obiekt A</small>Nocleg<b>34 600 zł</b><span class="u">osobna umowa</span></div>
+  <div class="slip" style="--x:-130;--y:120;--r:6"><small>Firma cateringowa</small>Catering<b>36 900 zł</b><span class="u">nowy dostawca w systemie</span></div>
+  <div class="slip" style="--x:150;--y:140;--r:-6"><small>Firma AV</small>Technika AV<b>18 200 zł</b><span class="u">nowy dostawca w systemie</span></div>
+  <div class="inv"><div class="hd"><div><h3>Faktura Topart</h3><small>Konferencja, Poznań, 100 osób</small></div><span class="one">Jedna faktura</span></div>
+   <div class="ln"><span>Sale, stawka partnerska</span><span>28 400 zł</span></div>
+   <div class="ln"><span>Nocleg</span><span>34 600 zł</span></div>
+   <div class="ln"><span>Catering</span><span>36 900 zł</span></div>
+   <div class="ln"><span>Technika AV</span><span>18 200 zł</span></div>
+   <div class="tot"><span>Razem</span><b>118 100 zł</b></div>
+   <div class="ps">Kwoty przykładowe, brutto.</div></div>
+ </div>
 </div></div></section>
 
 <!-- 6. PLAN I ZADANIA -->
@@ -259,6 +308,35 @@ h1,h2,h3,.d{font-family:'Bricolage Grotesque','Instrument Sans',system-ui,sans-s
 </style>
 <section class="scene s8" data-scene="lit" style="height:220vh"><div class="stick"><p id="lit"><span>Menedżer opisuje potrzeby zespołu.</span> <span>Asystent dobiera miejsce,</span> <span>liczy koszty</span> <span>i pilnuje zadań.</span> <span class="hl">Decyzja zawsze zostaje przy człowieku.</span></p></div></section>
 
+
+<!-- 8b. WDROŻENIE -->
+<style>
+.sp .stick{background:var(--canvas);color:var(--ink)}
+.sp .k{color:var(--brand-d)}
+.sp h2{font-size:clamp(34px,4.2vw,60px);max-width:860px}
+.road{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:56px}
+.road::before,.road::after{content:"";position:absolute;left:0;top:21px;height:4px;border-radius:99px;background:var(--line);width:100%}
+.road::after{background:var(--brand);width:calc(var(--q,0)*100%)}
+.st{position:relative;z-index:1;opacity:.35;transform:translateY(12px);transition:opacity .4s,transform .4s}
+.st.on{opacity:1;transform:none}
+.st .dot{width:46px;height:46px;border-radius:50%;background:var(--paper);border:4px solid var(--line);display:flex;align-items:center;justify-content:center;font:800 17px 'Bricolage Grotesque',sans-serif;color:var(--mut);transition:background .3s,border-color .3s,color .3s}
+.st.on .dot{background:var(--brand);border-color:var(--brand);color:#fff}
+.st h3{font-size:23px;margin-top:18px}
+.st p{font-size:15.5px;color:var(--mut);margin:8px 0 0}
+.st a{display:inline-block;margin-top:12px;font-weight:600;font-size:14.5px;color:var(--brand-d);text-decoration:underline;text-underline-offset:3px}
+.st .h48{display:inline-block;margin-top:12px;font:800 30px 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;color:var(--brand-d)}
+@media (max-width:900px){.road{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:26px;gap:16px}.road::before,.road::after{display:none}.st h3{font-size:18px;margin-top:8px}.st p{font-size:13.5px}.st .dot{width:36px;height:36px}.st .h48{font-size:22px;margin-top:4px}}
+</style>
+<section class="scene sp" data-scene="pilot" style="height:220vh"><div class="stick"><div class="wrap">
+ <span class="k">Wdrożenie</span><h2>Zaczynamy od pilotażu w jednym dziale.</h2>
+ <div class="road" id="road">
+  <div class="st"><span class="dot">1</span><h3>Ustalenia</h3><p>Wybieramy dział, typy wydarzeń i osoby, które zaczną korzystać jako pierwsze.</p></div>
+  <div class="st"><span class="dot">2</span><h3>Formularz w intranecie</h3><p>Link lub moduł osadzony w intranecie, logowanie kontem firmowym.</p><a href="https://ankieta-eventowa.qmk-team-5459.chatgpt.site" target="_blank" rel="noopener">Zobacz formularz zgłoszeniowy</a></div>
+  <div class="st"><span class="dot">3</span><h3>Pilotaż</h3><p>Prawdziwe zapytania od menedżerów. Propozycje obiektów wracają w ciągu</p><span class="h48">48 godzin</span></div>
+  <div class="st"><span class="dot">4</span><h3>Podsumowanie</h3><p>Czas, koszty i opinie menedżerów. Decyzja o wdrożeniu w całej firmie.</p></div>
+ </div>
+</div></div></section>
+
 <!-- 9. CTA -->
 <style>
 .s9{background:var(--deep2);padding:16vh 24px 12vh;text-align:center;position:relative;overflow:clip}
@@ -273,8 +351,8 @@ h1,h2,h3,.d{font-family:'Bricolage Grotesque','Instrument Sans',system-ui,sans-s
 </style>
 <section class="s9" id="koniec">
  <h2>Zobacz to na żywo.</h2>
- <p>Klikalny prototyp przeprowadzi Cię przez całą ścieżkę: ankietę, mapę, porównanie ofert, plan i panel wydarzenia.</p>
- <div class="btns"><button class="p" id="proto2" data-open type="button">Otwórz klikalny prototyp</button><a class="g" href="#start">Obejrzyj jeszcze raz</a></div>
+ <p>Klikalny prototyp pokazuje pełną ścieżkę menedżera: ankietę, mapę, porównanie ofert, plan i panel. Formularz zgłoszeniowy to wersja, od której zaczniemy pilotaż.</p>
+ <div class="btns"><button class="p" id="proto2" data-open type="button">Otwórz klikalny prototyp</button><a class="g" href="https://ankieta-eventowa.qmk-team-5459.chatgpt.site" target="_blank" rel="noopener">Otwórz formularz zgłoszeniowy</a><a class="g" href="#start">Obejrzyj jeszcze raz</a></div>
  <div class="ft">Spotkalnia · projekt agencji Topart</div>
 </section>
 
@@ -300,7 +378,7 @@ h1,h2,h3,.d{font-family:'Bricolage Grotesque','Instrument Sans',system-ui,sans-s
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
-:root{--deep:#1A1F45;--deep2:#252C5E;--brand:#304890;--brand-d:#24387A;--tint:#E7EBF6;--paper:#fff;--canvas:#F5F6FA;--ink:#161A38;--mut:#4C5270;--line:#DFE3EE;--pop:#E4A824;--on-pop:#1A1F45;--rb:linear-gradient(90deg,#E4A824,#D58A30,#B2462C,#912A3D,#263177,#304890,#2B777D,#30783C)}
+:root{--deep:#0A3B22;--deep2:#0F4D2D;--brand:#00873E;--brand-d:#006B31;--tint:#DDF2E3;--paper:#fff;--canvas:#F3F7F1;--ink:#102016;--mut:#4B5E52;--line:#D9E5DB;--pop:#C6E84B;--on-pop:#0A3B22}
 *{box-sizing:border-box}
 body{margin:0;background:var(--deep);color:var(--ink);font-family:'Instrument Sans',system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4,.disp{font-family:'Bricolage Grotesque','Instrument Sans',sans-serif;margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.05}
@@ -693,6 +771,10 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:5px;z-index:6
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--tint);color:var(--brand-d)}
 .tag.ext{background:#FFF1D6;color:#7A4E00}
+.tag.prt{background:var(--deep);color:#fff}
+.vc .pbadge{position:absolute;right:12px;top:12px;z-index:1;font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:99px;background:#fff;color:var(--deep)}
+.onebill{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--tint);color:var(--ink);font-size:14px;line-height:1.45}
+.onebill b{display:block;color:var(--brand-d)}
 .price{font-size:15px}.price b{font-family:'Bricolage Grotesque','Instrument Sans',system-ui,sans-serif;font-size:19px}
 .vc .btn{margin-top:auto}
 .provs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -788,12 +870,12 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:5px;z-index:6
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fin svg .c,.fin svg .t{stroke-dashoffset:0}}
 </style>
 </head>
-<body data-switcher="1">
+<body>
 <div id="app"></div>
 <div id="sw" role="group" aria-label="Wersja kolorystyczna klienta"></div>
 <script>
 const APP='Spotkalnia';
-let CLIENT=/*CLIENT*/null/*/CLIENT*/;
+let CLIENT='Żabka';
 const THEMES=[{k:'ogolna',n:'Ogólna',c:null,v:'--deep:#1A1F45;--deep2:#252C5E;--brand:#304890;--brand-d:#24387A;--tint:#E7EBF6;--paper:#fff;--canvas:#F5F6FA;--ink:#161A38;--mut:#4C5270;--line:#DFE3EE;--pop:#E4A824;--on-pop:#1A1F45;--rb:linear-gradient(90deg,#E4A824,#D58A30,#B2462C,#912A3D,#263177,#304890,#2B777D,#30783C)'},{k:'Zabka',n:'Żabka',c:'Żabka',v:'--deep:#0A3B22;--deep2:#0F4D2D;--brand:#00873E;--brand-d:#006B31;--tint:#DDF2E3;--paper:#fff;--canvas:#F3F7F1;--ink:#102016;--mut:#4B5E52;--line:#D9E5DB;--pop:#C6E84B;--on-pop:#0A3B22'},{k:'PG',n:'P&G',c:'P&G',v:'--deep:#0A1F4D;--deep2:#12306E;--brand:#0047BB;--brand-d:#003DA5;--tint:#E3ECFB;--paper:#fff;--canvas:#F3F6FB;--ink:#0E1A33;--mut:#4A5670;--line:#DCE3F0;--pop:#7CC4FF;--on-pop:#0A1F4D'},{k:'Hebe',n:'Hebe',c:'Hebe',v:'--deep:#3A0A2A;--deep2:#521039;--brand:#D4007A;--brand-d:#A8005F;--tint:#FCE4F1;--paper:#fff;--canvas:#FBF4F8;--ink:#2A0B1F;--mut:#5E4655;--line:#F0DCE7;--pop:#FF9BD0;--on-pop:#3A0A2A'},{k:'Intermarche',n:'Intermarché',c:'Intermarché',v:'--deep:#3E0A18;--deep2:#561226;--brand:#7A0E2C;--brand-d:#5E0A21;--tint:#F3E8E0;--paper:#fff;--canvas:#F7F2EC;--ink:#2A1418;--mut:#5E4B4D;--line:#E6DACE;--pop:#F2B36B;--on-pop:#3E0A18'}];
 function applyTheme(k){const t=THEMES.find(x=>x.k===k)||THEMES[0];
  document.documentElement.style.cssText='';
@@ -811,16 +893,16 @@ const P={
  t_szk:'1524178232363-1fb2b075b655',t_kon:'1540575467063-178a50c2df87',t_int:'1774599661166-ae302f07dd37',t_zar:'1628062699790-7c45262b82b4',t_kick:'1582192730841-2a682d7375f9',t_imp:'1527529482837-4698179dc6ce'
 };
 const VENUES=[
- {id:'A',km:3,ang:40,dz:1,bar:1,park:1,ter:0,base:9000,f:1.0,ill:'conf',name:'[Obiekt A]',kind:'Centrum konferencyjne',cap:150,rooms:4,nocleg:true,av:true,catering:true,transport:false,atrakcje:false,dekoracje:true},
+ {id:'A',p:1,km:3,ang:40,dz:1,bar:1,park:1,ter:0,base:9000,f:1.0,ill:'conf',name:'[Obiekt A]',kind:'Centrum konferencyjne',cap:150,rooms:4,nocleg:true,av:true,catering:true,transport:false,atrakcje:false,dekoracje:true},
  {id:'B',km:1.5,ang:200,dz:1,bar:1,park:0,ter:0,base:7000,f:0.95,ill:'hotel',name:'[Obiekt B]',kind:'Hotel',cap:120,rooms:3,nocleg:true,av:false,catering:true,transport:true,atrakcje:false,dekoracje:false},
  {id:'C',km:4,ang:110,dz:1,bar:0,park:0,ter:0,base:11000,f:1.1,ill:'loft',name:'[Obiekt C]',kind:'Loft eventowy',cap:100,rooms:2,nocleg:false,av:true,catering:true,transport:false,atrakcje:true,dekoracje:true},
- {id:'D',km:9,ang:300,dz:1,bar:1,park:1,ter:1,base:14000,f:1.2,ill:'hkonf',name:'[Obiekt D]',kind:'Hotel konferencyjny',cap:300,rooms:6,nocleg:true,av:true,catering:true,transport:true,atrakcje:true,dekoracje:true},
- {id:'E',km:2,ang:330,dz:1,bar:1,park:0,ter:1,base:2500,f:0.9,ill:'rest',name:'[Obiekt E]',kind:'Restauracja z salą',cap:60,rooms:0,nocleg:false,av:false,catering:true,transport:false,atrakcje:false,dekoracje:true},
+ {id:'D',p:1,km:9,ang:300,dz:1,bar:1,park:1,ter:1,base:14000,f:1.2,ill:'hkonf',name:'[Obiekt D]',kind:'Hotel konferencyjny',cap:300,rooms:6,nocleg:true,av:true,catering:true,transport:true,atrakcje:true,dekoracje:true},
+ {id:'E',p:1,km:2,ang:330,dz:1,bar:1,park:0,ter:1,base:2500,f:0.9,ill:'rest',name:'[Obiekt E]',kind:'Restauracja z salą',cap:60,rooms:0,nocleg:false,av:false,catering:true,transport:false,atrakcje:false,dekoracje:true},
  {id:'G',km:6,ang:250,dz:0,bar:1,park:1,ter:0,base:10000,f:1.1,ill:'hotel',name:'[Obiekt G]',kind:'Hotel',cap:180,rooms:4,nocleg:true,av:true,catering:true,transport:false,atrakcje:false,dekoracje:true},
  {id:'H',km:12,ang:150,dz:0,bar:1,park:1,ter:0,base:18000,f:1.15,ill:'conf',name:'[Obiekt H]',kind:'Centrum konferencyjne',cap:400,rooms:8,nocleg:false,av:true,catering:true,transport:true,atrakcje:false,dekoracje:true},
- {id:'I',km:45,ang:20,dz:1,bar:1,park:1,ter:1,base:13000,f:1.1,ill:'hkonf',name:'[Obiekt I]',kind:'Resort',cap:220,rooms:5,nocleg:true,av:true,catering:true,transport:true,atrakcje:true,dekoracje:true},
+ {id:'I',p:1,km:45,ang:20,dz:1,bar:1,park:1,ter:1,base:13000,f:1.1,ill:'hkonf',name:'[Obiekt I]',kind:'Resort',cap:220,rooms:5,nocleg:true,av:true,catering:true,transport:true,atrakcje:true,dekoracje:true},
  {id:'J',km:2.5,ang:65,dz:1,bar:0,park:0,ter:0,base:6000,f:1,ill:'loft',name:'[Obiekt J]',kind:'Loft eventowy',cap:60,rooms:1,nocleg:false,av:true,catering:true,transport:false,atrakcje:false,dekoracje:true},
- {id:'K',km:5,ang:15,dz:1,bar:1,park:1,ter:1,base:4000,f:.95,ill:'rest',name:'[Obiekt K]',kind:'Restauracja z salą',cap:120,rooms:1,nocleg:false,av:false,catering:true,transport:false,atrakcje:false,dekoracje:true},
+ {id:'K',p:1,km:5,ang:15,dz:1,bar:1,park:1,ter:1,base:4000,f:.95,ill:'rest',name:'[Obiekt K]',kind:'Restauracja z salą',cap:120,rooms:1,nocleg:false,av:false,catering:true,transport:false,atrakcje:false,dekoracje:true},
  {id:'L',km:60,ang:230,dz:1,bar:1,park:1,ter:1,base:9000,f:1,ill:'dwor',name:'[Obiekt L]',kind:'Dworek',cap:150,rooms:3,nocleg:true,av:false,catering:true,transport:false,atrakcje:true,dekoracje:true},
  {id:'F',km:28,ang:70,dz:1,bar:0,park:1,ter:1,base:8000,f:1.05,ill:'dwor',name:'[Obiekt F]',kind:'Dworek',cap:90,rooms:2,nocleg:true,av:false,catering:true,transport:false,atrakcje:true,dekoracje:true}
 ];
@@ -931,10 +1013,10 @@ function mapSVG(o={}){const W=400,H=300,cx=200,cy=150,K=15.5;const city=(S.city|
  return `<div class="mapc ${o.big?'big':''}"><div class="mapw"><span class="mapcity">${esc(city)}</span>${svg}</div><div class="mapf"><strong>${n} z ${VENUES.length} obiektów pasuje</strong>${Object.keys(why).length?`<span>Odpadły: ${Object.entries(why).map(([k,c])=>`${k} (${c})`).join(', ')}</span>`:'<span>Na razie pasują wszystkie</span>'}<em>Mapa poglądowa</em></div></div>`}
 function minArea(){const l=LAYOUTS.find(x=>x[0]===S.layout)||LAYOUTS[0];return Math.round(num()*l[2]/10)*10}
 function provName(k){const id=S.prov[k];const p=id&&PROV[k].find(x=>x[0]===id);return p?p[1]:null}
-const dueShort=()=>{const x=new Date();let k=0;while(k<1){x.setDate(x.getDate()+1);if(x.getDay()!==0&&x.getDay()!==6)k++}return x.toLocaleString('pl-PL',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
+const dueShort=()=>{const x=new Date();let k=0;while(k<2){x.setDate(x.getDate()+1);if(x.getDay()!==0&&x.getDay()!==6)k++}return x.toLocaleString('pl-PL',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
 function suggBlock(){const T=(typeof TIPS!=='undefined'?TIPS:[]).filter(t=>t.c()&&!tipDone(t));if(!T.length)return '';
  return `<div class="sugg"><div class="h">${I.spark}Asystent proponuje dopisać</div>${T.slice(0,3).map(t=>`<div class="sg"><span><b>${t.t}</b><small>${esc(t.w())}</small></span><button data-act="tip" data-v="${t.id}" aria-label="Dopisz: ${t.t}">+</button></div>`).join('')}</div>`}
-const dueTxt=()=>{const x=new Date();let k=0;while(k<1){x.setDate(x.getDate()+1);if(x.getDay()!==0&&x.getDay()!==6)k++}return x.toLocaleString('pl-PL',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})};
+const dueTxt=()=>{const x=new Date();let k=0;while(k<2){x.setDate(x.getDate()+1);if(x.getDay()!==0&&x.getDay()!==6)k++}return x.toLocaleString('pl-PL',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})};
 const fmtDate=d=>{if(!d)return '[DATA]';const [y,m,dd]=d.split('-');return `${+dd} ${['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'][+m-1]} ${y}`};
 
 /* ---------- ticket ---------- */
@@ -1022,7 +1104,9 @@ function home(){
     ['Co dokładnie dostaje obiekt?','Kartę wydarzenia: liczbę osób, termin, układ sali i listę usług. Każdy obiekt wycenia to samo, więc oferty da się zestawić punkt po punkcie.'],
     ['Organizuję kilka wydarzeń w roku. Za każdym razem od zera?','Nie. Zaczynasz od gotowej karty, np. szkolenia albo integracji, i zmieniasz tylko to, co inne.'],
     ['Czego asystent nie zrobi za mnie?','Nie wybierze obiektu i nie zarezerwuje niczego bez Twojej decyzji. Proponuje, liczy i pilnuje terminów.'],
-    ['Ile czeka się na oferty?','Zwykle jeden dzień roboczy. Godzinę widzisz na karcie wydarzenia zaraz po wysłaniu zapytania.']
+    ['Jak wygląda rozliczenie?','Jedną fakturą od Topart. Umowy z obiektami i usługodawcami podpisujemy i opłacamy my, więc nie dodajesz ich do systemu zakupowego.'],
+    ['Skąd niższe ceny w obiektach partnerskich?','Mamy z nimi wynegocjowane stawki. Takie obiekty mają na karcie oznaczenie Partner Topart.'],
+    ['Ile czeka się na oferty?','Najpóźniej 48 godzin. Godzinę widzisz na karcie wydarzenia zaraz po wysłaniu zapytania.']
    ].map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div>
   </section>
   <section class="sec" style="padding-top:0"><div class="closing"><h2>Zaplanuj pierwsze wydarzenie<br>w kilka minut.</h2><button class="btn pop" data-act="go" data-v="basics">Zaplanuj wydarzenie</button></div></section>
@@ -1104,7 +1188,7 @@ services(){return{k:'Krok 4 z 4',t:'Czego potrzebujesz na miejscu?',lead:'Zaznac
  ${chosenSvc().length?`<div class="blk"><h2>Ile i jak?</h2>${chosenSvc().map(detail).join('')}</div>`:''}`,back:'space',next:'venues',nextL:'Pokaż dopasowane obiekty'}},
 
 budget(){const rows=[['Obiekt',(()=>{const v=VENUES.find(x=>x.id===S.chosen);return v?`${v.name}, ${v.kind.toLowerCase()}, ${zl(cost(v).total)}`:'Nie wybrano'})(),'compare'],['Wydarzenie',`${S.type||'Nie wybrano'}, ${S.days}, ${num()} os.`,'type'],['Termin i miejsce',`${fmtDate(S.date)} (${S.flex}), ${S.city||'[MIASTO]'}, ${S.dist}`,'basics'],['Sala',`Układ ${S.layout.toLowerCase()}, sale do pracy w grupach: ${S.breakout.toLowerCase()}`,'space'],['Usługi',chosenSvc().map(k=>SVCNAME[k]+': '+svcDetail(k)).join('\n')||'Brak','services'],['Budżet',S.budget?`${S.budget} zł na osobę, ${S.priority.toLowerCase()}`:`Nie podano, ${S.priority.toLowerCase()}`,'basics']];
- return{k:'Zapytanie',t:'Sprawdź i wyślij zapytanie',lead:`Sprawdź zapytanie. Wyślemy je do ${esc((VENUES.find(x=>x.id===S.chosen)||{name:'wybranego obiektu'}).name)}, a potwierdzenie dostaniesz w ciągu 1 dnia roboczego.`,aside:true,
+ return{k:'Zapytanie',t:'Sprawdź i wyślij zapytanie',lead:`Sprawdź zapytanie. Wyślemy je do ${esc((VENUES.find(x=>x.id===S.chosen)||{name:'wybranego obiektu'}).name)}, a potwierdzenie dostaniesz w ciągu 48 godzin.`,aside:true,
  notes:[['Wybrany obiekt z kosztem','Całe zapytanie z możliwością poprawek','Swoje dane z konta firmowego, bez wpisywania'],['Dołącza wybrany obiekt i kosztorys do zapytania','Wysyła zapytanie i potwierdzenie mailem']],
  body:`<div class="blk"><h2>Twoje zapytanie</h2><div class="review">${rows.map(r=>`<div class="r"><span>${r[0]}</span><div>${esc(r[1])}</div><button class="linkbtn" data-act="go" data-v="${r[2]}">Zmień</button></div>`).join('')}</div></div>
  ${S.logged?`<div class="blk"><h2>Wyślemy jako</h2><div class="who"><span class="av">${USER.ini}</span><div><strong>${USER.name}</strong><span>${USER.role}, ${esc(CLIENT||'Twoja firma')}</span><span>${USER.email}</span></div><span class="tag">Z konta firmowego</span></div><p class="sub" style="margin:0">Nie wpisujesz swoich danych. Każda osoba z organizacji loguje się kontem firmowym, a imię, stanowisko i e-mail uzupełniają się same.</p></div>`
@@ -1119,14 +1203,14 @@ sent(){const vs=VENUES.find(x=>x.id===S.chosen)||VENUES[0];return{k:'Gotowe',t:'
  body:`<div class="fin"><svg class="big" viewBox="0 0 120 120" aria-hidden="true"><circle class="c" cx="60" cy="60" r="54" fill="none" stroke="var(--brand)" stroke-width="6"/><path class="t" d="M38 62 l15 15 l30 -32" fill="none" stroke="var(--brand)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
  <h2>Zapytanie wysłane${S.logged?', '+USER.name.split(' ')[0]:S.name?`, ${esc(S.name.split(' ')[0])}`:''}</h2>
  <p class="muted" style="margin:0;font-size:17px;max-width:500px">Trafiło do ${esc(vs.name)}. Potwierdzenie wysłaliśmy na ${esc(S.logged?USER.email:(S.email||'Twój e-mail'))}.</p>
- <div class="next"><div><b>1 dzień</b>roboczy na potwierdzenie z obiektu</div><div><b>${zl(cost(vs).total)}</b>szacowany koszt całości</div><div><b>1 panel</b>Status, wiadomości i plan w jednym miejscu</div></div>
+ <div class="next"><div><b>48 h</b>na potwierdzenie z obiektu</div><div><b>${zl(cost(vs).total)}</b>szacowany koszt całości</div><div><b>1 panel</b>Status, wiadomości i plan w jednym miejscu</div></div>
  <button class="btn pri" data-act="go" data-v="plan" style="margin-top:6px">Zobacz gotowy plan</button></div>`,full:true}},
 
 venues(){const m=matches();const best=m[0]&&m[0].v.id;
  const need=chosenSvc().filter(k=>m.some(x=>!x.v[k]));
- const cards=m.map(x=>{const v=x.v;const on=S.compare.includes(v.id);return `<article class="vc ${on?'sel':''}">${ph(P[v.ill],700).replace('<div class="ph ','<div class="ph ').replace('</div>',`${v.id===best?'<span class="badge">Najlepiej pasuje</span>':''}</div>`)}
+ const cards=m.map(x=>{const v=x.v;const on=S.compare.includes(v.id);return `<article class="vc ${on?'sel':''}">${ph(P[v.ill],700).replace('<div class="ph ','<div class="ph ').replace('</div>',`${v.id===best?'<span class="badge">Najlepiej pasuje</span>':''}${v.p?'<span class="pbadge">Partner Topart</span>':''}</div>`)}
  <div class="b"><h3>${v.name}</h3><div class="meta">${v.kind}, sala do ${v.cap} os., ${v.rooms} ${pl(v.rooms,'sala','sale','sal')} do pracy w grupach</div>
- <div class="tags">${chosenSvc().map(k=>v[k]?`<span class="tag">${SVCNAME[k]}</span>`:`<span class="tag ext">${SVCNAME[k]} z zewnątrz</span>`).join('')}${!x.roomsOk?'<span class="tag ext">Za mało sal do grup</span>':''}</div>
+ <div class="tags">${v.p?'<span class="tag prt">Stawka partnerska −12%</span>':''}${chosenSvc().map(k=>v[k]?`<span class="tag">${SVCNAME[k]}</span>`:`<span class="tag ext">${SVCNAME[k]} z zewnątrz</span>`).join('')}${!x.roomsOk?'<span class="tag ext">Za mało sal do grup</span>':''}</div>
  ${(()=>{const c=cost(v);return `<div class="price"><b>${zl(c.pp)}</b> za osobę<br><span class="muted" style="font-size:13.5px">razem ${zl(c.total)}</span></div>${budgetTag(c)}`})()}
  <button class="btn sm ${on?'pri':''}" data-act="cmp" data-v="${v.id}" ${!on&&S.compare.length>=3?'disabled':''}>${on?'Dodano do porównania':'Dodaj do porównania'}</button></div></article>`}).join('');
  return{k:'Wybór',t:`${m.length} ${pl(m.length,'obiekt pasuje','obiekty pasują','obiektów pasuje')} do zapytania`,lead:'Dodaj do 3 obiektów do porównania. Żółte oznaczenie to usługa, którą zamówimy u usługodawcy z zewnątrz.',aside:false,full:true,
@@ -1160,7 +1244,7 @@ plan(){const v=VENUES.find(x=>x.id===S.chosen)||VENUES[0];
  notes:[['Harmonogram dzień po dniu','Kosztorys z ilościami','Zadania z terminami'],['Rezerwuje obiekt po akceptacji','Przypomina o terminach']],
  body:`<div class="banner">${ph(P[v.ill],1200)}<div class="in"><h2>${esc(S.type||'Wydarzenie')} w ${v.name}</h2><p>${esc(fmtDate(S.date))}, ${num()} uczestników, ${esc(S.days)}</p></div></div>
  <div class="two"><div class="pane"><h3>Harmonogram, dzień 1</h3><div class="tl">${tl.map(t=>`<div class="tli"><b>${t[0]}</b><span>${esc(t[1])}</span></div>`).join('')}</div></div>
- <div class="pane cost"><h3>Kosztorys</h3>${C.L.map(c=>`<div class="row"><span>${esc(c[0])}<small>${esc(c[1])}</small></span><span class="amt">${zl(c[2])}</span></div>`).join('')}<div class="row"><span>Razem<small>${zl(C.pp)} na osobę</small></span><span class="big">${zl(C.total)}</span></div>${budgetTag(C)}<div class="cbar">${C.L.map((c,i)=>`<i style="flex:${c[2]};opacity:${1-i*.12}" title="${esc(c[0])}"></i>`).join('')}</div>${PRICE_NOTE}</div></div>
+ <div class="pane cost"><h3>Kosztorys</h3>${C.L.map(c=>`<div class="row"><span>${esc(c[0])}<small>${esc(c[1])}</small></span><span class="amt">${zl(c[2])}</span></div>`).join('')}<div class="row"><span>Razem<small>${zl(C.pp)} na osobę</small></span><span class="big">${zl(C.total)}</span></div>${budgetTag(C)}<div class="cbar">${C.L.map((c,i)=>`<i style="flex:${c[2]};opacity:${1-i*.12}" title="${esc(c[0])}"></i>`).join('')}</div><div class="onebill"><div><b>Jedna faktura, od Topart</b>Podpisujemy umowy i płacimy obiektom oraz usługodawcom. Rozliczasz się tylko z nami, bez dodawania obiektów do systemu zakupowego.</div></div>${PRICE_NOTE}</div></div>
  <div class="pane" style="margin-top:20px"><h3>Do zrobienia${S.date?'':' <small style="font-family:Instrument Sans,sans-serif;font-weight:400;font-size:13.5px;color:var(--mut)">(podaj termin w kroku 2, a pokażemy konkretne daty)</small>'}</h3>${tasksHTML()}</div>`,
  back:'sent',backL:'Wstecz',next:'panel',nextL:'Przejdź do panelu wydarzenia'}},
 
@@ -1200,7 +1284,7 @@ const r10=n=>Math.round(n/10)*10;
 function cost(v){const q=S.q,D=DAYS[S.days]||1,half=S.days==='Kilka godzin'?.6:1,nights=Math.max(1,D-1);
  const pf=k=>{if(v[k])return v.f;const id=S.prov[k];const i=id?PROV[k].findIndex(x=>x[0]===id):-1;return i===0?1.05:i===1?.92:1.08};
  const L=[];
- L.push(['Sale',`Sala główna${needRooms()?` i ${needRooms()} ${pl(needRooms(),'sala','sale','sal')} do pracy w grupach`:''}, ${S.days.toLowerCase()}`,r10((v.base+needRooms()*1200)*D*half)]);
+ L.push(['Sale'+(v.p?', stawka partnerska':''),`Sala główna${needRooms()?` i ${needRooms()} ${pl(needRooms(),'sala','sale','sal')} do pracy w grupach`:''}, ${S.days.toLowerCase()}`,r10((v.base+needRooms()*1200)*D*half*(v.p?.88:1))]);
  if(S.svc.catering){const c=S.cat;const per=(c.kawa?q.kawa*32*qv('lunchN'):0)+(c.lunch?85*qv('lunchN'):0);L.push(['Catering'+(v.catering?'':`, ${provName('catering')||'z zewnątrz'}`),svcDetail('catering'),r10((per*D+(c.kolacja?220*qv('kolN'):0))*pf('catering'))])}
  if(S.svc.nocleg)L.push(['Nocleg'+(v.nocleg?'':`, ${provName('nocleg')||'z zewnątrz'}`),`${svcDetail('nocleg')}, ${nights} ${pl(nights,'noc','noce','nocy')}`,r10(nights*(q.pok1*420+qv('pok2')*520)*pf('nocleg'))]);
  if(S.svc.av){const snd={'Bez nagłośnienia':0,'Nagłośnienie sali':2800,'Nagłośnienie koncertowe':7500,'Nagłośnienie w plenerze':9000}[q.sound]||0;
@@ -1280,7 +1364,7 @@ const HASH={home:'start',type:'ankieta',basics:'podstawy',space:'przestrzen',ser
 const CLIENTH={ogolna:'ogolna',zabka:'Zabka',pg:'PG',hebe:'Hebe',intermarche:'Intermarche'};
 function go(s){S.screen=s;render();window.scrollTo(0,0);try{const h=HASH[s];if(h&&location.hash!=='#'+h)history.replaceState(null,'','#'+h)}catch(e){}}
 function fromHash(){const h=(location.hash||'').slice(1).toLowerCase();if(!h)return false;
- if(CLIENTH[h]&&typeof applyTheme==='function'){applyTheme(CLIENTH[h]);S.screen='home';render();return true}
+ if(CLIENTH[h]){if(document.body.dataset.switcher==='1'&&typeof applyTheme==='function')applyTheme(CLIENTH[h]);S.screen='home';render();return true}
  const sc=Object.keys(HASH).find(k=>HASH[k]===h);if(sc){if(sc!=='home'&&sc!=='basics'&&!S.type){Object.assign(S,{type:'Konferencja'})}S.screen=sc;render();window.scrollTo(0,0);return true}
  return false}
 window.addEventListener('hashchange',fromHash);
@@ -1324,7 +1408,7 @@ document.addEventListener('submit',e=>{
  const f=e.target.closest('[data-form="send"]');if(!f)return;e.preventDefault();
  const i=document.getElementById('msg');const t=i.value.trim();if(!t)return;
  S.chat.push({me:true,t});render();
- setTimeout(()=>{S.chat.push({me:false,t:'Dziękujemy, odpowiemy najpóźniej w ciągu 1 dnia roboczego.'});if(S.screen==='panel')render()},900);
+ setTimeout(()=>{S.chat.push({me:false,t:'Dziękujemy, odpowiemy najpóźniej w ciągu 48 godzin.'});if(S.screen==='panel')render()},900);
 });
 if(document.body.dataset.switcher==='1'){let k='ogolna';try{k=localStorage.getItem('spk_client')||'ogolna'}catch(e){}applyTheme(k)}
 if(!fromHash())render();
@@ -1334,10 +1418,7 @@ if(!fromHash())render();
 </script>
 <script>
 {
-const THEMES={topart:['Topart','--deep:#1A1F45;--deep2:#252C5E;--brand:#304890;--brand-d:#24387A;--tint:#E7EBF6;--canvas:#F5F6FA;--ink:#161A38;--mut:#4C5270;--line:#DFE3EE;--pop:#E4A824;--on-pop:#1A1F45;--rb:linear-gradient(90deg,#E4A824,#D58A30,#B2462C,#912A3D,#263177,#304890,#2B777D,#30783C)'],zabka:['Żabka','--deep:#0A3B22;--deep2:#0F4D2D;--brand:#00873E;--brand-d:#006B31;--tint:#DDF2E3;--canvas:#F3F7F1;--ink:#102016;--mut:#4B5E52;--line:#D9E5DB;--pop:#C6E84B;--on-pop:#0A3B22;--rb:none'],
- pg:['P&G','--deep:#0A1F4D;--deep2:#12306E;--brand:#0047BB;--brand-d:#003DA5;--tint:#E3ECFB;--canvas:#F3F6FB;--ink:#0E1A33;--mut:#4A5670;--line:#DCE3F0;--pop:#7CC4FF;--on-pop:#0A1F4D;--rb:none'],
- hebe:['Hebe','--deep:#3A0A2A;--deep2:#521039;--brand:#D4007A;--brand-d:#A8005F;--tint:#FCE4F1;--canvas:#FBF4F8;--ink:#2A0B1F;--mut:#5E4655;--line:#F0DCE7;--pop:#FF9BD0;--on-pop:#3A0A2A;--rb:none'],
- intermarche:['Intermarché','--deep:#3E0A18;--deep2:#561226;--brand:#7A0E2C;--brand-d:#5E0A21;--tint:#F3E8E0;--canvas:#F7F2EC;--ink:#2A1418;--mut:#5E4B4D;--line:#E6DACE;--pop:#F2B36B;--on-pop:#3E0A18;--rb:none']};
+const THEMES={zabka:['Żabka','--deep:#0A3B22;--deep2:#0F4D2D;--brand:#00873E;--brand-d:#006B31;--tint:#DDF2E3;--canvas:#F3F7F1;--ink:#102016;--mut:#4B5E52;--line:#D9E5DB;--pop:#C6E84B;--on-pop:#0A3B22;--rb:none']};
 let curKey='zabka',blobUrl=null;
 function protoSrc(){const emb=document.getElementById('protosrc');
  if(emb){if(!blobUrl){const html=emb.textContent.replace(/<\\\/script/g,'<'+'/script');blobUrl=URL.createObjectURL(new Blob([html],{type:'text/html'}))}return blobUrl}
@@ -1346,11 +1427,10 @@ function openProto(){const ov=document.getElementById('pov'),f=document.getEleme
 function closeProto(){document.getElementById('pov').hidden=true;document.body.style.overflow=''}
 document.addEventListener('click',e=>{if(e.target.closest('[data-open]'))openProto();if(e.target.closest('#povx'))closeProto()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('pov').hidden)closeProto()});
-function theme(){let h=(location.hash||'').slice(1).toLowerCase();if(!THEMES[h]&&h!=='topart')h='zabka';const t=THEMES[h];const c=document.getElementById('client');
+function theme(){const t=THEMES.zabka;const c=document.getElementById('client');
  document.documentElement.style.cssText='';t[1].split(';').forEach(d=>{const i=d.indexOf(':');if(i>0)document.documentElement.style.setProperty(d.slice(0,i),d.slice(i+1))});
- const own=h==='topart';c.hidden=own;c.textContent='Przygotowane dla: '+t[0];document.getElementById('whoorg').textContent='Menedżerka HR'+(own?'':', '+t[0]);
- curKey=own?'ogolna':h}
-theme();window.addEventListener('hashchange',theme);
+ c.hidden=false;c.textContent='Przygotowane dla: '+t[0];document.getElementById('whoorg').textContent='Menedżerka HR, '+t[0];curKey='zabka'}
+theme();
 
 /* mapa */
 const V=[['A',3,40,150,1,1],['B',1.5,200,120,1,0],['C',4,110,100,1,0],['D',9,300,300,1,1],['E',2,330,60,1,0],['F',28,70,90,1,1],['G',6,250,180,0,1],['H',12,150,400,0,1],['I',45,20,220,1,1],['J',2.5,65,60,1,0],['K',5,15,120,1,1],['L',60,230,150,1,1]];
@@ -1377,6 +1457,7 @@ setMap(0);
 const T=[['Potwierdzić rezerwację obiektu','Obiekt','teraz'],['Wysłać kosztorys do akceptacji','Ty','teraz'],['Wysłać zaproszenia','Ty','16 lut'],['Przesłać listę zakwaterowania','Obiekt','25 lut'],['Zatwierdzić menu','Catering','8 mar'],['Próba techniczna w sali','Technika','17 mar']];
 const ck='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
 document.getElementById('tasks').innerHTML=T.map(t=>`<div class="ta"><span class="bx">${ck}</span><span class="tx">${t[0]}</span><span class="w">${t[1]}</span><span class="dt">${t[2]}</span></div>`).join('');
+const gains=[...document.querySelectorAll('#gains li')],sts=[...document.querySelectorAll('#road .st')];
 const lits=[...document.querySelectorAll('#lit span')],rows=[...document.querySelectorAll('#rows li')],tas=[...document.querySelectorAll('.ta')];
 
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1391,6 +1472,8 @@ function tick(){
   if(sc==='compare')s.style.setProperty('--g',cl((p-.1)/.5).toFixed(4));
   if(sc==='plan'){const q=cl((p-.08)/.75);const n=Math.round(q*tas.length);tas.forEach((t,i)=>t.classList.toggle('on',i<n));s.style.setProperty('--q',(n/tas.length).toFixed(3));document.getElementById('pct').textContent=Math.round(n/tas.length*100)+'%'}
   if(sc==='login'){document.getElementById('sso').style.opacity=p>.2?.45:1;document.getElementById('who').classList.toggle('on',p>.2);['f1','f2','f3'].forEach((f,i)=>s.style.setProperty('--'+f,cl((p-.3-i*.15)/.15).toFixed(3)))}
+  if(sc==='bill'){const c=cl((p-.08)/.5);s.style.setProperty('--c',c.toFixed(4));s.style.setProperty('--d',cl((p-.45)/.2).toFixed(4));gains.forEach((g,i)=>g.classList.toggle('on',RM||p>.2+i*.18))}
+  if(sc==='pilot'){const q=cl((p-.08)/.7);s.style.setProperty('--q',q.toFixed(4));sts.forEach((t,i)=>t.classList.toggle('on',RM||q>=i/3-.001))}
   if(sc==='lit'){const n=Math.floor(cl((p-.05)/.75)*lits.length+.001);lits.forEach((l,i)=>l.classList.toggle('on',i<n||RM))}
  }}
 let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})};
