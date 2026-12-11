@@ -1428,7 +1428,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-open]'))openPro
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('pov').hidden)closeProto()});
 function theme(){const t=THEMES.zabka;const c=document.getElementById('client');
  document.documentElement.style.cssText='';t[1].split(';').forEach(d=>{const i=d.indexOf(':');if(i>0)document.documentElement.style.setProperty(d.slice(0,i),d.slice(i+1))});
- c.hidden=false;c.textContent='Przygotowane dla: '+t[0];document.getElementById('whoorg').textContent='Menedżerka HR, '+t[0];curKey='zabka'}
+ c.hidden=true;document.getElementById('whoorg').textContent='Menedżerka HR, '+t[0];curKey='zabka'}
 theme();
 
 /* mapa */
