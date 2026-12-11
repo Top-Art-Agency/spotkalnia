@@ -226,12 +226,12 @@ h1,h2,h3,.d{font-family:'Bricolage Grotesque','Instrument Sans',system-ui,sans-s
   <ul id="gains">
    <li><span class="n">1</span><div><b>Wynegocjowane stawki</b>Obiekty partnerskie Topart mają niższe ceny niż w zapytaniu na własną rękę.</div></li>
    <li><span class="n">2</span><div><b>Propozycje w 48 godzin</b>Od wysłania zapytania do porównania gotowych ofert.</div></li>
-   <li><span class="n">3</span><div><b>Prostsza ścieżka zakupowa</b>Podpisujemy umowy i płacimy obiektom. Nikt nie dodaje ich do systemu zakupowego.</div></li>
+   <li><span class="n">3</span><div><b>Jeden partner do rozliczeń</b>Podpisujemy umowy i płacimy obiektom, a Wy rozliczacie się tylko z nami.</div></li>
   </ul></div>
  <div class="stage" aria-hidden="true">
-  <div class="slip" style="--x:-110;--y:-130;--r:-8"><small>Obiekt A</small>Sale i nocleg<b>63 000 zł</b><span class="u">nowy dostawca w systemie</span></div>
-  <div class="slip" style="--x:120;--y:-20;--r:7"><small>Firma cateringowa</small>Catering<b>36 900 zł</b><span class="u">nowy dostawca w systemie</span></div>
-  <div class="slip" style="--x:-90;--y:130;--r:5"><small>Firma AV</small>Technika AV<b>18 200 zł</b><span class="u">nowy dostawca w systemie</span></div>
+  <div class="slip" style="--x:-110;--y:-130;--r:-8"><small>Obiekt A</small>Sale i nocleg<b>63 000 zł</b><span class="u">osobna faktura</span></div>
+  <div class="slip" style="--x:120;--y:-20;--r:7"><small>Firma cateringowa</small>Catering<b>36 900 zł</b><span class="u">osobna faktura</span></div>
+  <div class="slip" style="--x:-90;--y:130;--r:5"><small>Firma AV</small>Technika AV<b>18 200 zł</b><span class="u">osobna faktura</span></div>
   <div class="inv"><div class="hd"><div><h3>Faktura Topart</h3><small>Konferencja, Poznań, 100 osób</small></div><span class="one">Jedna faktura</span></div>
    <div class="ln"><span>Sale, stawka partnerska</span><span>28 400 zł</span></div>
    <div class="ln"><span>Nocleg</span><span>34 600 zł</span></div>
@@ -1103,7 +1103,7 @@ function home(){
     ['Co dokładnie dostaje obiekt?','Kartę wydarzenia: liczbę osób, termin, układ sali i listę usług. Każdy obiekt wycenia to samo, więc oferty da się zestawić punkt po punkcie.'],
     ['Organizuję kilka wydarzeń w roku. Za każdym razem od zera?','Nie. Zaczynasz od gotowej karty, np. szkolenia albo integracji, i zmieniasz tylko to, co inne.'],
     ['Czego asystent nie zrobi za mnie?','Nie wybierze obiektu i nie zarezerwuje niczego bez Twojej decyzji. Proponuje, liczy i pilnuje terminów.'],
-    ['Jak wygląda rozliczenie?','Jedną fakturą od Topart. Umowy z obiektami i usługodawcami podpisujemy i opłacamy my, więc nie dodajesz ich do systemu zakupowego.'],
+    ['Jak wygląda rozliczenie?','Jedną fakturą od Topart. Umowy z obiektami i usługodawcami podpisujemy i opłacamy my, więc rozliczasz się tylko z nami.'],
     ['Skąd niższe ceny w obiektach partnerskich?','Mamy z nimi wynegocjowane stawki. Takie obiekty mają na karcie oznaczenie Partner Topart.'],
     ['Ile czeka się na oferty?','Najpóźniej 48 godzin. Godzinę widzisz na karcie wydarzenia zaraz po wysłaniu zapytania.']
    ].map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div>
@@ -1243,7 +1243,7 @@ plan(){const v=VENUES.find(x=>x.id===S.chosen)||VENUES[0];
  notes:[['Harmonogram dzień po dniu','Kosztorys z ilościami','Zadania z terminami'],['Rezerwuje obiekt po akceptacji','Przypomina o terminach']],
  body:`<div class="banner">${ph(P[v.ill],1200)}<div class="in"><h2>${esc(S.type||'Wydarzenie')} w ${v.name}</h2><p>${esc(fmtDate(S.date))}, ${num()} uczestników, ${esc(S.days)}</p></div></div>
  <div class="two"><div class="pane"><h3>Harmonogram, dzień 1</h3><div class="tl">${tl.map(t=>`<div class="tli"><b>${t[0]}</b><span>${esc(t[1])}</span></div>`).join('')}</div></div>
- <div class="pane cost"><h3>Kosztorys</h3>${C.L.map(c=>`<div class="row"><span>${esc(c[0])}<small>${esc(c[1])}</small></span><span class="amt">${zl(c[2])}</span></div>`).join('')}<div class="row"><span>Razem<small>${zl(C.pp)} na osobę</small></span><span class="big">${zl(C.total)}</span></div>${budgetTag(C)}<div class="cbar">${C.L.map((c,i)=>`<i style="flex:${c[2]};opacity:${1-i*.12}" title="${esc(c[0])}"></i>`).join('')}</div><div class="onebill"><div><b>Jedna faktura, od Topart</b>Podpisujemy umowy i płacimy obiektom oraz usługodawcom. Rozliczasz się tylko z nami, bez dodawania obiektów do systemu zakupowego.</div></div>${PRICE_NOTE}</div></div>
+ <div class="pane cost"><h3>Kosztorys</h3>${C.L.map(c=>`<div class="row"><span>${esc(c[0])}<small>${esc(c[1])}</small></span><span class="amt">${zl(c[2])}</span></div>`).join('')}<div class="row"><span>Razem<small>${zl(C.pp)} na osobę</small></span><span class="big">${zl(C.total)}</span></div>${budgetTag(C)}<div class="cbar">${C.L.map((c,i)=>`<i style="flex:${c[2]};opacity:${1-i*.12}" title="${esc(c[0])}"></i>`).join('')}</div><div class="onebill"><div><b>Jedna faktura, od Topart</b>Podpisujemy umowy i płacimy obiektom oraz usługodawcom. Rozliczasz się tylko z nami.</div></div>${PRICE_NOTE}</div></div>
  <div class="pane" style="margin-top:20px"><h3>Do zrobienia${S.date?'':' <small style="font-family:Instrument Sans,sans-serif;font-weight:400;font-size:13.5px;color:var(--mut)">(podaj termin w kroku 2, a pokażemy konkretne daty)</small>'}</h3>${tasksHTML()}</div>`,
  back:'sent',backL:'Wstecz',next:'panel',nextL:'Przejdź do panelu wydarzenia'}},
 
